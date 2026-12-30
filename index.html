@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn luyện Kinh tế Chính trị Mác - Lênin (Tổng hợp & Đề thi)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  :root {
+    --primary: #4255ff;
+    --primary-dark: #3344dd;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --text-light: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; transition: all 0.3s; }
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; padding: 20px 30px; box-shadow: var(--shadow);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 0.95rem; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--bg); }
+  .btn-success { background: var(--success); color: white; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-warning { background: var(--warning); color: white; }
+  .btn-info { background: #0ea5e9; color: white; }
+  .btn-info:hover { background: #0284c7; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px; margin-bottom: 25px;
+  }
+  .stat-card {
+    background: var(--card); padding: 20px; border-radius: 12px;
+    box-shadow: var(--shadow); border-left: 4px solid var(--primary);
+  }
+  .stat-card .label { color: var(--text-light); font-size: 0.85rem; margin-bottom: 5px; }
+  .stat-card .value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+  .mode-selector, .chapter-filter {
+    background: var(--card); padding: 20px; border-radius: 12px;
+    box-shadow: var(--shadow); margin-bottom: 25px;
+  }
+  .mode-selector h3, .chapter-filter h3 { margin-bottom: 15px; font-size: 1.1rem; }
+  .mode-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .mode-btn {
+    padding: 15px; background: var(--bg); border: 2px solid var(--border);
+    border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.2s;
+    font-weight: 600; color: var(--text);
+  }
+  .mode-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .mode-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .chapter-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    padding: 8px 16px; background: var(--bg); border: 2px solid var(--border);
+    border-radius: 20px; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; color: var(--text);
+  }
+  .chip:hover { border-color: var(--primary); }
+  .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .quiz-area {
+    background: var(--card); padding: 30px; border-radius: 12px;
+    box-shadow: var(--shadow); min-height: 400px;
+  }
+  .progress-bar {
+    background: var(--border); height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 20px;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    height: 100%; transition: width 0.3s;
+  }
+  .question-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+    color: var(--text-light); font-size: 0.9rem; flex-wrap: wrap; gap: 10px;
+  }
+  .question-title {
+    display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text);
+  }
+  .note-indicator {
+    font-size: 1rem; cursor: pointer;
+  }
+  .question-text { font-size: 1.15rem; line-height: 1.6; margin-bottom: 25px; font-weight: 500; }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    padding: 15px 20px; background: var(--bg); border: 2px solid var(--border);
+    border-radius: 10px; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 12px; color: var(--text);
+  }
+  .option:hover { border-color: var(--primary); transform: translateX(5px); }
+  .option.selected { border-color: var(--primary); background: rgba(66, 85, 255, 0.1); }
+  .option.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
+  .option.incorrect { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+  .option-letter {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; flex-shrink: 0; border: 2px solid var(--border);
+  }
+  .option.correct .option-letter { background: var(--success); color: white; border-color: var(--success); }
+  .option.incorrect .option-letter { background: var(--danger); color: white; border-color: var(--danger); }
+  .flashcard {
+    perspective: 1000px; height: 350px; margin-bottom: 20px;
+  }
+  .flashcard-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer;
+  }
+  .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: 12px; padding: 30px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center; box-shadow: var(--shadow);
+  }
+  .flashcard-front { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+  .flashcard-back { background: var(--card); color: var(--text); transform: rotateY(180deg); border: 2px solid var(--success); }
+  .flashcard-front .q-text { font-size: 1.1rem; line-height: 1.6; }
+  .flashcard-back .a-text { font-size: 1.2rem; color: var(--success); font-weight: 600; }
+  .flashcard-hint { margin-top: 15px; font-size: 0.85rem; opacity: 0.8; }
+  .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
+  .result-screen { text-align: center; padding: 40px 20px; }
+  .result-screen h2 { font-size: 2rem; margin-bottom: 20px; }
+  .result-score {
+    font-size: 4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--success));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 20px 0;
+  }
+  .result-details { display: flex; justify-content: center; gap: 30px; margin: 20px 0; flex-wrap: wrap; }
+  .result-item { text-align: center; }
+  .result-item .num { font-size: 2rem; font-weight: 700; }
+  .result-item .lbl { color: var(--text-light); font-size: 0.9rem; }
+  .explanation {
+    margin-top: 15px; padding: 15px; background: rgba(34, 197, 94, 0.1);
+    border-left: 4px solid var(--success); border-radius: 8px; font-size: 0.95rem;
+  }
+  .theme-toggle {
+    background: rgba(255,255,255,0.2); color: white; border: none;
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+  }
+  .hidden { display: none !important; }
+  .shuffle-badge {
+    display: inline-block; background: var(--warning); color: white;
+    padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700;
+  }
+  
+  /* Modal Note */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center;
+    z-index: 1000; padding: 20px;
+  }
+  .modal-overlay.hidden { display: none; }
+  .modal {
+    background: var(--card); border-radius: 12px; padding: 25px;
+    width: 100%; max-width: 600px; max-height: 80vh;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: flex; flex-direction: column;
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border);
+  }
+  .modal-header h3 { font-size: 1.2rem; color: var(--text); }
+  .modal-close {
+    background: none; border: none; font-size: 1.5rem; cursor: pointer;
+    color: var(--text-light); padding: 0 5px;
+  }
+  .modal-close:hover { color: var(--danger); }
+  .modal-question {
+    font-size: 0.95rem; color: var(--text-light); margin-bottom: 15px;
+    padding: 12px; background: var(--bg); border-radius: 8px; line-height: 1.5;
+    max-height: 120px; overflow-y: auto;
+  }
+  .modal textarea {
+    width: 100%; min-height: 150px; padding: 12px;
+    border: 2px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text);
+    font-size: 1rem; font-family: inherit; resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .modal textarea:focus { outline: none; border-color: var(--primary); }
+  .modal-footer {
+    display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;
+  }
+  
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.1rem; }
+    .quiz-area { padding: 20px 15px; }
+    .question-text { font-size: 1rem; }
+    .result-score { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📚 Ôn luyện Kinh tế Chính trị Mác - Lênin</h1>
+  <div class="header-actions">
+    <button class="btn btn-secondary" onclick="resetProgress()">🔄 Reset tiến độ</button>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="label">Tổng câu hỏi</div>
+      <div class="value" id="totalQ">60</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Đã trả lời đúng</div>
+      <div class="value" id="correctCount">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Tỷ lệ chính xác</div>
+      <div class="value" id="accuracy">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Câu có ghi chú</div>
+      <div class="value" id="noteCount">0</div>
+    </div>
+  </div>
+
+  <div class="mode-selector">
+    <h3>🎯 Chọn chế độ học</h3>
+    <div class="mode-buttons">
+      <div class="mode-btn active" data-mode="quiz" onclick="setMode('quiz')">📝 Trắc nghiệm</div>
+      <div class="mode-btn" data-mode="flashcard" onclick="setMode('flashcard')">🎴 Flashcard</div>
+      <div class="mode-btn" data-mode="test" onclick="setMode('test')">🎓 Kiểm tra</div>
+      <div class="mode-btn" data-mode="wrong" onclick="setMode('wrong')">❌ Câu sai</div>
+    </div>
+  </div>
+
+  <div class="chapter-filter">
+    <h3>📖 Chọn chương</h3>
+    <div class="chapter-chips" id="chapterChips"></div>
+    <h3 style="margin-top:18px;">📝 Đề thi năm ...</h3>
+    <div class="chapter-chips" id="examChips"></div>
+  </div>
+
+  <div class="quiz-area" id="quizArea"></div>
+</div>
+
+<!-- Modal Note -->
+<div class="modal-overlay hidden" id="noteModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📝 Ghi chú</h3>
+      <button class="modal-close" onclick="closeNoteModal()">×</button>
+    </div>
+    <div class="modal-question" id="modalQuestion"></div>
+    <textarea id="noteTextarea" placeholder="Nhập ghi chú của bạn tại đây... (ví dụ: lý do chọn đáp án này, mẹo nhớ, liên hệ thực tế...)"></textarea>
+    <div class="modal-footer">
+      <button class="btn btn-danger" onclick="deleteCurrentNote()" id="btnDeleteNote">🗑️ Xóa ghi chú</button>
+      <button class="btn btn-secondary" onclick="closeNoteModal()">Đóng</button>
+      <button class="btn btn-primary" onclick="saveCurrentNote()">💾 Lưu ghi chú</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const rawData = [
+  {ch:1, q:"Kinh tế chính trị Mác – Lênin có mấy chức năng", o:["4", "5", "2", "3"], correct:"4"},
+  {ch:1, q:"D Ricardo là nhà kinh tế của thời kỳ nào?", o:["Kinh tế chính trị cổ điển Anh", "Chủ nghĩa trọng nông", "Kinh tế chính trị tầm thường", "Chủ nghĩa trọng thương"], correct:"Kinh tế chính trị cổ điển Anh"},
+  {ch:1, q:"Kinh tế chính trị Mác – Lênin cung cấp hệ thống lý luận về các phạm trù kinh tế và các quy luật kinh tế, đây là chức năng nào?", o:["Phương pháp luận", "Nhận thức", "Thực tiễn", "Tư tưởng"], correct:"Nhận thức"},
+  {ch:1, q:"Lý luận kinh tế chính trị của C Mác và Ph Ăngghen được biểu hiện tập trung, cô đọng trong bộ sách nào?", o:["Góp phần phê phán môn chính trị kinh tế học", "Bản thảo kinh tế- triết học", "C Mác và Ph Ăngghen toàn tập", "Tư bản"], correct:"Tư bản"},
+  {ch:1, q:"Thuật ngữ khoa học kinh tế chính trị được xuất hiện ở Châu Âu năm 1615 trong tác phẩm Chuyên luận về kinh tế chính trị của nhà kinh tế học nào?", o:["David Ricardo", "A Montchretien", "Adam Smith", "William Petty"], correct:"A Montchretien"},
+  {ch:1, q:"Chính sách kinh tế là tổng thể các biện pháp của......... nhằm đạt được một hay nhiều mục tiêu kinh tế trong một khoảng thời gian nhất định", o:["tập đoàn kinh tế", "đơn vị kinh tế", "doanh nghiệp", "nhà nước"], correct:"nhà nước"},
+  {ch:1, q:"Phương pháp nghiên cứu chủ yếu của kinh tế chính trị Mác – Lênin là phương pháp?", o:["Logic & lịch sử", "Mô hình hóa", "Thống kê mô tả", "Trừu tượng hóa khoa học"], correct:"Trừu tượng hóa khoa học"},
+  {ch:1, q:"Kinh tế chính trị cổ điển Anh mở đầu từ quan điểm của:", o:["David Ricardo", "William Petty", "Adam Smith"], correct:"William Petty"},
+  {ch:1, q:"Đối tượng nghiên cứu của kinh tế- chính trị Mác- Lênin là:", o:["Quan hệ xã hội giữa người với người", "Sản xuất của cải vật chất", "Quá trình sản xuất, trao đổi, tiêu dùng", "Quan hệ sản xuất trong mối quan hệ biện chứng giữa lực lượng sản xuất và kiến trúc thượng tầng"], correct:"Quan hệ sản xuất trong mối quan hệ biện chứng giữa lực lượng sản xuất và kiến trúc thượng tầng"},
+  {ch:1, q:"Quy luật kinh tế là những mối liên hệ............ của các hiện tượng, các quá trình kinh tế", o:["bản chất, khách quan, lịch sử", "hiện tượng, khách quan, tất yếu", "bản chất, tất yếu và lặp lại", "bản chất, tất yếu, lịch sử"], correct:"bản chất, tất yếu và lặp lại"},
+  
+  {ch:2, q:"Phân công lao động xã hội là sự phân chia..... thành các ngành nghề, lĩnh vực sản xuất khác nhau", o:["nguồn lực sản xuất", "nguồn vốn", "lao động xã hội", "tài nguyên thiên nhiên"], correct:"lao động xã hội"},
+  {ch:2, q:"Lượng giá trị của hàng hóa được xác định trong điều kiện sản xuất", o:["tốt nhất", "phổ biến", "xấu nhất", "trung bình"], correct:"trung bình"},
+  {ch:2, q:"Giá trị của hàng hoá được quyết định bởi:", o:["Sự khan hiếm của hàng hoá", "Hao phí lao động cá biệt của người sản xuất hàng hóa", "Hao phí lao động xã hội của người sản xuất hàng hóa", "Công dụng của hàng hoá"], correct:"Hao phí lao động xã hội của người sản xuất hàng hóa"},
+  {ch:2, q:"Hàng hoá có ba đặc trưng là:", o:["Có ích, khan hiếm và trao đổi mua bán", "Sản phẩm của lao động, khan hiếm và trao đổi mua bán", "Sản phẩm của lao động, có ích và khan hiếm", "Sản phẩm của lao động, có ích và trao đổi mua bán"], correct:"Sản phẩm của lao động, có ích và trao đổi mua bán"},
+  {ch:2, q:"Khi bạn dùng tiền để mua hàng hóa, đây là chức năng gì của tiền tệ?", o:["Phương tiện lưu thông", "Tiền tệ thế giới", "Phương tiện cất trữ", "Phương tiện thanh toán"], correct:"Phương tiện lưu thông"},
+  {ch:2, q:"Giá trị sử dụng là", o:["mục đích của sản xuất", "động lực của sản xuất", "phạm trù lịch sử", "công dụng của hàng hóa"], correct:"công dụng của hàng hóa"},
+  {ch:2, q:"Khi bạn dùng tiền để nộp thuế, đây là chức năng gì của tiền tệ?", o:["Phương tiện lưu thông", "Tiền tệ thế giới", "Phương tiện thanh toán", "Phương tiện cất trữ"], correct:"Phương tiện thanh toán"},
+  {ch:2, q:"Theo C Mác, bản chất tiền tệ là", o:["hóa tệ", "một loại hàng hóa công cộng", "một loại hàng hóa đặc biệt", "phương tiện trao đổi"], correct:"một loại hàng hóa đặc biệt"},
+  {ch:2, q:"Cơ sở hình thành giá cả thị trường là?", o:["Cung – cầu", "Giá trị", "Sức mua của đồng tiền", "Cạnh tranh"], correct:"Giá trị"},
+  {ch:2, q:"Theo quan điểm của C Mác tiền tệ có mấy chức năng?", o:["3", "4", "6", "5"], correct:"5"},
+  {ch:2, q:"Năng suất lao động là", o:["năng lực của người sản xuất hàng hóa", "kết quả của người sản xuất hàng hóa", "khả năng của người sản xuất hàng hóa", "mục đích của người sản xuất hàng hóa"], correct:"năng lực của người sản xuất hàng hóa"},
+  {ch:2, q:"Quy luật giá trị yêu cầu việc sản xuất và lưu thông hàng hóa phải dựa trên cơ sở", o:["hao phí lao động xã hội cần thiết", "giá trị cá biệt của hàng hóa", "hao phí lao động xã hội", "hao phí lao động cá biệt"], correct:"hao phí lao động xã hội cần thiết"},
+  {ch:2, q:"Quy luật giá trị có mấy tác động cơ bản?", o:["4", "5", "2", "3"], correct:"3"},
+  {ch:2, q:"Sản xuất hàng hoá ra đời dựa trên hai điều kiện là:", o:["Phân công lao động xã hội và sự tách biệt tương đối về mặt kinh tế", "Phân công lao động xã hội và chế độ công cộng về tư liệu sản xuất", "Phân công lao động cá biệt và chế độ tư hữu về tư liệu sản xuất", "Phân công lao động cá biệt và chế độ sở hữu khác nhau về TLSX"], correct:"Phân công lao động xã hội và sự tách biệt tương đối về mặt kinh tế"},
+  {ch:2, q:"Sự tách biệt tương đối về mặt kinh tế do yếu tố nào quy định?", o:["Quan hệ phân phối", "Chính sách phân phối", "Quan hệ sở hữu về tư liệu sản xuất", "Quan hệ tổ chức – quản lý"], correct:"Quan hệ sở hữu về tư liệu sản xuất"},
+
+  {ch:3, q:"Theo C Mác, nguồn gốc tạo ra giá trị thặng dư:", o:["Giá trị sử dụng của hàng hóa sức lao động", "Nhà tư bản", "Chi phí sản xuất", "Giá trị của hàng hóa sức lao động"], correct:"Giá trị sử dụng của hàng hóa sức lao động"},
+  {ch:3, q:"Giá trị thặng dư tương đối là giá trị thặng dư thu được nhờ rút ngắn..........", o:["thời gian gián đoạn lao động", "thời gian lao động thặng dư", "thời gian dự trữ sản xuất", "thời gian lao động tất yếu"], correct:"thời gian lao động tất yếu"},
+  {ch:3, q:"Căn cứ vào vai trò của các bộ phận tư bản trong việc tạo ra giá trị thặng dư, người ta chia tư bản thành:", o:["Tư bản bất biến và tư bản khả biến", "Tư bản cố định và tư bản lưu động", "Tư bản cố định và tư bản công nghiệp", "Tư bản khả biến và tư bản thương nghiệp"], correct:"Tư bản bất biến và tư bản khả biến"},
+  {ch:3, q:"Tiền lương của một người công nhân là 10 triệu đồng/tháng, đây là", o:["tiền lương danh nghĩa", "tiền lương theo thời gian", "tiền lương thực tế", "tiền lương theo sản phẩm"], correct:"tiền lương danh nghĩa"},
+  {ch:3, q:"Căn cứ vào........., người ta chia tư bản thành tư bản cố định và tư bản lưu động", o:["thời gian sử dụng của các tài sản trong kinh doanh", "phương thức chuyển hóa giá trị vào sản phẩm", "vai trò của các bộ phận tư bản trong việc tạo ra giá trị thặng dư", "mục đích sử dụng của các tài sản trong kinh doanh"], correct:"phương thức chuyển hóa giá trị vào sản phẩm"},
+  {ch:3, q:"Có mấy điều kiện ra đời của hàng hóa sức lao động?", o:["5", "3", "2", "4"], correct:"2"},
+  {ch:3, q:"Theo C Mác, tư bản là", o:["tiền", "giá trị mang lại giá trị thặng dư", "tài sản vật chất", "nguồn vốn"], correct:"giá trị mang lại giá trị thặng dư"},
+  {ch:3, q:"Thời gian dự trữ sản xuất bao gồm:", o:["Thời gian dự trữ tư liệu sản xuất", "Thời gian hàng hóa tồn trong kho", "Thời gian dự trữ đầu vào và thời gian dự trữ đầu ra", "Thời gian dự trữ nguyên liệu, nhiên liệu, vật liệu"], correct:"Thời gian dự trữ đầu vào và thời gian dự trữ đầu ra"},
+  {ch:3, q:"Trong giai đoạn chủ nghĩa tư bản tự do cạnh tranh, giá trị hàng hóa biểu hiện thành:", o:["Giá cả sản xuất", "Giá trị thị trường", "Giá trị trao đổi", "Giá cả thị trường"], correct:"Giá cả sản xuất"},
+  {ch:3, q:"Thời gian sản xuất bao gồm:", o:["Thời gian lao động cần thiết, thời gian lao động thặng dư, thời gian dự trữ sản xuất", "Thời gian lao động cần thiết, thời gian lao động thặng dư, thời gian gián đoạn lao động", "Thời gian lao động cần thiết, thời gian lao động thặng dư, thời gian lưu thông", "Thời gian lao động, thời gian gián đoạn lao động, thời gian dự trữ sản xuất"], correct:"Thời gian lao động, thời gian gián đoạn lao động, thời gian dự trữ sản xuất"},
+  {ch:3, q:"Lợi tức là một phần......... mà nhà tư bản đi vay phải trả cho nhà tư bản cho vay để được quyền sử dụng tư bản trong một khoảng thời gian nhất định", o:["lợi nhuận công nghiệp", "lợi nhuận bình quân", "lợi nhuận siêu ngạch", "lợi nhuận thương nghiệp"], correct:"lợi nhuận bình quân"},
+  {ch:3, q:"Thời gian chu chuyển tư bản bao gồm:", o:["Thời gian sản xuất và thời gian dự trữ sản xuất", "Thời gian sản xuất và thời gian lưu thông", "Thời gian lao động và thời gian lưu thông", "Thời gian lao động và thời gian gián đoạn lao động"], correct:"Thời gian sản xuất và thời gian lưu thông"},
+  {ch:3, q:"Thời gian gián đoạn lao động là thời gian:", o:["hết nguyên liệu nên tạm dừng sản xuất", "nghỉ giải lao, nghỉ lễ, nghỉ tết", "đối tượng lao động chịu tác động bởi tự nhiên", "máy móc thiết bị hư hỏng hoặc đang bảo trì"], correct:"đối tượng lao động chịu tác động bởi tự nhiên"},
+  {ch:3, q:"Chi phí sản xuất là phần giá trị bù lại giá cả của các.......... và giá cả sức lao động để sản xuất ra hàng hóa", o:["máy móc, thiết bị", "tư liệu sản xuất", "tư liệu tiêu dùng", "công nghệ"], correct:"tư liệu sản xuất"},
+  {ch:3, q:"Tích lũy tư bản là tư bản hóa.........", o:["lợi tức cổ phần", "tiền tiết kiệm", "lợi nhuận thương nghiệp", "giá trị thặng dư"], correct:"giá trị thặng dư"},
+
+  {ch:4, q:"Theo quan điểm của Chủ nghĩa Mác – Lênin, tổ chức độc quyền được hình thành trên cơ sở?", o:["Nguồn lực độc quyền", "Độc quyền sở hữu trí tuệ", "Độc quyền do chính phủ", "Liên minh giữa các xí nghiệp lớn"], correct:"Liên minh giữa các xí nghiệp lớn"},
+  {ch:4, q:"Cơ chế điều tiết kinh tế độc quyền nhà nước là sự dung hợp cả ba cơ chế....... và sự điều tiết kinh tế của nhà nước tư sản", o:["thị trường, hành chính", "thị trường, độc quyền tư nhân", "thị trường, kế hoạch", "độc quyền tư nhân, kế hoạch"], correct:"thị trường, độc quyền tư nhân"},
+  {ch:4, q:"Theo V I Lênin, tư bản tài chính là kết quả của sự hợp nhất giữa tư bản độc quyền ngân hàng với tư bản độc quyền", o:["nông nghiệp", "thương mại", "xây dựng", "công nghiệp"], correct:"công nghiệp"},
+  {ch:4, q:"Theo quan điểm của Chủ nghĩa Mác – Lênin, chủ nghĩa tư bản phát triển qua mấy giai đoạn:", o:["3", "4", "2", "5"], correct:"2"},
+  {ch:4, q:"Xét về bản chất, chủ nghĩa tư bản độc quyền nhà nước là sự kết hợp giữa:", o:["kinh tế và chính trị", "sức mạnh của tổ chức độc quyền và sức mạnh của nhà nước tư sản", "kinh tế và quân sự", "thị trường và nhà nước"], correct:"sức mạnh của tổ chức độc quyền và sức mạnh của nhà nước tư sản"},
+  {ch:4, q:"Hiện nay, xuất khẩu tư bản còn được gọi là:", o:["Đầu tư gián tiếp nước ngoài", "Tín dụng quốc tế", "Đầu tư trực tiếp nước ngoài", "Đầu tư quốc tế"], correct:"Đầu tư quốc tế"},
+  {ch:4, q:"Trong các nguyên nhân hình thành chủ nghĩa tư bản độc quyền, có mấy nguyên nhân dẫn đến tập trung sản xuất", o:["4", "3", "3", "5"], correct:"4"},
+
+  {ch:5, q:"Ba vấn đề kinh tế cơ bản là gì?", o:["Sản xuất cái gì?, sản xuất như thế nào?, cho ai?", "Sản xuất cái gì?, sản xuất ở đâu?, cho ai?", "Sản xuất cái gì?, sản xuất bao nhiêu?, sản xuất ở đâu?", "Sản xuất cái gì?, sản xuất bao nhiêu?, cho ai?"], correct:"Sản xuất cái gì?, sản xuất như thế nào?, cho ai?"},
+  {ch:5, q:"Theo Nghị quyết Đại hội Đảng toàn quốc lần thứ X, Việt Nam phát triển kinh tế thị trường định hướng xã hội chủ nghĩa nhằm thực hiện mục tiêu:", o:["Dân giàu, nước mạnh, xã hội dân chủ, văn minh", "Dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "Dân giàu, nước mạnh, xã hội công bằng, văn minh", "Dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh"], correct:"Dân giàu, nước mạnh, dân chủ, công bằng, văn minh"},
+  {ch:5, q:"Thực tiễn của thế giới và Việt Nam cho thấy kinh tế thị trường là phương thức phân bổ ......... hiệu quả mà loài người đã đạt được", o:["tài nguyên thiên nhiên", "nguồn lực", "nguồn vốn", "nguồn nhân lực"], correct:"nguồn lực"},
+  {ch:5, q:"Theo Nghị quyết Đại hội Đảng toàn quốc lần thứ XII, Việt Nam có mấy thành phần kinh tế?", o:["4", "6", "5", "3"], correct:"5"},
+  {ch:5, q:"Thể chế kinh tế là........ do con người đặt ra nhằm điều chỉnh hành vi của các chủ thể kinh tế, các quan hệ kinh tế", o:["những quy tắc", "những quy định", "những luật lệ", "những kế ước"], correct:"những quy tắc"},
+  {ch:5, q:"Xét về bản chất, lợi ích kinh tế phản ánh........... của các quan hệ kinh tế", o:["mục đích và phương hướng", "động lực và phương hướng", "mục đích và động cơ", "mục tiêu và phương hướng"], correct:"mục đích và động cơ"},
+  {ch:5, q:"Ai là người đã từng khẳng định: \"Ở đâu không có lợi ích chung thì ở đó không thể có sự thống nhất về mục đích và cũng không thể có sự thống nhất về hành động được\".", o:["Hồ Chí Minh", "C Mác", "Ph Ăngghen", "V I Lênin"], correct:"Ph Ăngghen"},
+
+  {ch:6, q:"Hội nhập kinh tế quốc tế là quá trình một quốc gia thực hiện gắn kết nền kinh tế của mình với nền kinh tế thế giới dựa trên sự chia sẻ...... đồng thời tuân thủ các chuẩn mực quốc tế chung", o:["nguồn lực", "lợi nhuận", "thị trường", "lợi ích"], correct:"lợi ích"},
+  {ch:6, q:"Theo Tổ chức hợp tác và phát triển (OECD): Nền kinh tế tri thức là nền kinh tế trong đó ............ đóng vai trò quyết định nhất đối với sự phát triển kinh tế, tạo ra của cải và nâng cao chất lượng cuộc sống", o:["sự phổ cập, sử dụng và sáng tạo tri thức", "sự phát minh, phổ cập và sử dụng tri thức", "sự sản sinh, phổ cập và sử dụng tri thức", "sự sáng tạo, phổ cập và sử dụng tri thức"], correct:"sự sản sinh, phổ cập và sử dụng tri thức"},
+  {ch:6, q:"Cuộc cách mạng công nghiệp đã tác động mạnh mẽ lên phương thức quản trị và điều hành của nhà nước theo mô hình?", o:["chính phủ xanh", "chính phủ điện tử", "chính phủ kiến tạo", "chính phủ số"], correct:"chính phủ điện tử"},
+  {ch:6, q:"Thuyết quản lý theo khoa học của Frederick Winslow Taylor, được ra đời trong cuộc cách mạng công nghiệp lần thứ mấy?", o:["2", "3", "4", "1"], correct:"2"},
+  {ch:6, q:"Ai đã đưa ra dự báo: \"Theo đà phát triển của đại công nghiệp, việc tạo ra của cải sẽ trở lên ít phụ thuộc vào thời gian lao động và số lượng lao động đã chi phí mà phụ thuộc vào việc ứng dụng khoa học ấy vào sản xuất\"", o:["V I Lênin", "Hồ Chí Minh", "Ph Ăngghen", "C Mác"], correct:"C Mác"},
+  {ch:6, q:"Internet ra đời vào thập niên nào của thế kỷ XX?", o:["thập niên 1960", "thập niên 1980", "thập niên 1970", "thập niên 1990"], correct:"thập niên 1960"},
+
+  // ===== ĐỀ THI CÁC NĂM =====
+  {"ch": "de_ktct", "q": "Phát hiện nào là bước tiến vượt bậc về mặt lý luận kinh tế chính trị của C. Mác so với David Ricardo?", "o": ["Quy luật kinh tế “Bàn tay vô hình”", "Hàng hóa có hai thuộc tính", "Nguồn gốc của giá trị là hao phí sức lao động", "Tính hai mặt của lao động sản xuất hàng hóa"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_ktct", "q": "Theo kinh tế chính trị Mác – Lênin, chính sách kinh tế và quy luật kinh tế có mối tương quan như thế nào?", "o": ["Chính sách kinh tế là sự vận dụng quy luật kinh tế", "Chính sách kinh tế không phụ thuộc vào quy luật kinh tế.", "Quy luật kinh tế là sự vận dụng chính sách kinh tế", "Chính sách kinh tế không cần phù hợp với quy luật kinh tế."], "correct": "Chính sách kinh tế là sự vận dụng quy luật kinh tế"},
+  {"ch": "de_ktct", "q": "Sự phát triển vượt bậc của lý luận Kinh tế chính trị cổ điển Anh so với Chủ nghĩa trọng nông là gì?", "o": ["Đã rút ra được giá trị là do công dụng của sản phẩm tạo ra", "Đã rút ra được giá trị là do tính khan hiếm của sản phẩm tạo ra", "Đã rút ra được giá trị là do hao phí lao động tạo ra", "Đã rút ra được giá trị là do cung – cầu hàng hóa tạo ra"], "correct": "Đã rút ra được giá trị là do hao phí lao động tạo ra"},
+  {"ch": "de_ktct", "q": "Quy luật kinh tế nào có tác dụng điều tiết quan hệ giữa sản xuất và lưu thông hàng hoá; làm thay đổi cơ cấu và quy mô thị trường, ảnh hưởng tới giá cả của hàng hóa?", "o": ["Lưu thông tiền tệ", "Cạnh tranh", "Tiết kiệm chi phí sản xuất", "Cung - Cầu"], "correct": "Cung - Cầu"},
+  {"ch": "de_ktct", "q": "Sự phát triển đa dạng về nhu cầu của chủ thể nào là động lực quan trọng, ảnh hưởng trực tiếp đến sản xuất?", "o": ["Thương nhân, trung gian môi giới", "Người sản xuất", "Người tiêu dùng", "Nhà nước"], "correct": "Người tiêu dùng"},
+  {"ch": "de_ktct", "q": "Mâu thuẫn nội tại của hàng hóa là gì?", "o": ["Mâu thuẫn giữa lao động cụ thể với lao động trừu tượng", "Mâu thuẫn giữa lao động giản đơn với lao động phức tạp", "Mâu thuẫn giữa giá trị sử dụng với giá trị", "Mâu thuẫn giữa lao động tư nhân với lao động xã hội"], "correct": "Mâu thuẫn giữa giá trị sử dụng với giá trị"},
+  {"ch": "de_ktct", "q": "Kết quả của việc tăng năng suất lao động là gì?", "o": ["Giá trị một hàng hóa giảm, tổng giá trị của hàng hóa tăng", "Giá trị một hàng hóa giảm, tổng giá trị của hàng hóa không đổi", "Số lượng hàng hóa làm ra trong một đơn vị thời gian tăng, giá trị một hàng hóa cũng tăng", "Số lượng hàng hóa làm ra trong một đơn vị thời gian tăng, giá trị một hàng hóa không đổi"], "correct": "Giá trị một hàng hóa giảm, tổng giá trị của hàng hóa không đổi"},
+  {"ch": "de_ktct", "q": "Phát hiện nào là cơ sở để C. Mác phân tích một cách khoa học sự sản xuất giá trị thặng dư?", "o": ["Hai thuộc tính của hàng hóa", "Tính hai mặt của lao động sản xuất hàng hóa", "Năng suất lao động là yếu tố ảnh hưởng đến lượng giá trị hàng hóa", "Giá cả là biểu hiện bên ngoài bằng tiền của giá trị"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_ktct", "q": "Chọn phương án SAI trong các nhận định sau:", "o": ["Thị trường tạo ra sự gắn kết nền kinh tế trong nước với nền kinh tế thế giới", "Thị trường gắn kết mọi chủ thể giữa các khâu, giữa các vùng miền vào một chỉnh thể thống nhất", "Thị trường phụ thuộc vào địa giới hành chính", "Thị trường làm cho các quan hệ sản xuất lưu thông, phân phối, tiêu dùng trở thành một thể thống"], "correct": "Thị trường phụ thuộc vào địa giới hành chính"},
+  {"ch": "de_ktct", "q": "Theo yêu cầu của quy luật giá trị, việc sản xuất và trao đổi hàng hóa phải dựa trên cơ sở nào?", "o": ["Hao phí thời gian lao động cá biệt của người sản xuất hàng hóa", "Hao phí thời gian lao động xã hội cần thiết", "Hao phí thời gian lao động của người sản xuất hàng hóa", "Hao phí thời gian lao động cần thiết"], "correct": "Hao phí thời gian lao động xã hội cần thiết"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng về lao động trừu tượng.", "o": ["Lao động trừu tượng là phạm trù chung của mọi nền kinh tế", "Lao động trừu tượng là phạm trù riêng của CNTB", "Lao động trừu tượng là phạm trù của mọi nền kinh tế hàng hóa", "Lao động trừu tượng là phạm trù riêng của thời kỳ quá độ lên CNXH"], "correct": "Lao động trừu tượng là phạm trù của mọi nền kinh tế hàng hóa"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng trong các nhận định sau.", "o": ["Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới và tham gia tạo thành giá trị mới của sản phẩm", "Lao động trừu tượng chỉ có ở người có trình độ cao", "Lao động của người không qua đào tạo chỉ là lao động cụ thể", "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới nhưng không tham gia tạo thành giá trị mới của sản phẩm"], "correct": "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới nhưng không tham gia tạo thành giá trị mới của sản phẩm"},
+  {"ch": "de_ktct", "q": "Chọn phương án SAI về giá trị hàng hóa.", "o": ["Giá trị hàng hoá = giá trị cũ + giá trị mới", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị mới", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị sức lao động + giá trị thặng dư", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị thặng dư"], "correct": "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị thặng dư"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng về kết quả của việc đồng thời tăng năng suất lao động và cường độ lao động lên 2 lần", "o": ["Tổng số hàng hóa tăng lên 2 lần, giá trị 1 hàng hóa giảm 2 lần", "Tổng số giá trị hàng hóa tăng 2 lần, tổng số hàng hóa tăng 2 lần", "Tổng số hàng hóa tăng lên 4 lần, tổng số giá trị hàng hoá tăng lên 4 lần", "Giá trị 1 hàng hóa giảm 2 lần, tổng số giá trị hàng hóa tăng 2 lần"], "correct": "Giá trị 1 hàng hóa giảm 2 lần, tổng số giá trị hàng hóa tăng 2 lần"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng trong các nhận định sau.", "o": ["Địa tô chênh lệch gắn với độc quyền tư hữu ruộng đất", "Địa tô tuyệt đối gắn với độc quyền kinh doanh trong nông nghiệp", "Địa tô chênh lệch gắn với độc quyền kinh doanh trong nông nghiệp", "Địa tô độc quyền là địa tô thu được trên ruộng đất xấu nhất"], "correct": "Địa tô chênh lệch gắn với độc quyền kinh doanh trong nông nghiệp"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng về mối quan hệ giữa p và m khi hàng hóa bán với giá cả thấp hơn giá trị nhưng lớn hơn chi phí sản xuất", "o": ["p > m", "p = 0", "p < m", "p = m"], "correct": "p < m"},
+  {"ch": "de_ktct", "q": "Chọn phương án SAI về đặc điểm của phương pháp sản xuất giá trị thặng dư tương đối.", "o": ["Tỷ lệ giữa thời gian lao động thặng dư và thời gian lao động tất yếu ngày càng giảm", "Thời gian lao động tất yếu và giá trị sức lao động giảm", "Hạ thấp giá trị sức lao động", "Ngày lao động không đổi"], "correct": "Tỷ lệ giữa thời gian lao động thặng dư và thời gian lao động tất yếu ngày càng giảm"},
+  {"ch": "de_ktct", "q": "Nguyên nhân hình thành giá trị thặng dư siêu ngạch là gì?", "o": ["Sự tăng lên của cấu tạo hữu cơ tư bản", "Chi phí thực tế cao hơn chi phí sản xuất TBCN", "Lợi nhuận và giá trị thặng dư chênh lệch nhau", "Năng suất lao động cá biệt lớn hơn năng suất lao động xã hội"], "correct": "Năng suất lao động cá biệt lớn hơn năng suất lao động xã hội"},
+  {"ch": "de_ktct", "q": "Tích lũy tư bản làm cho cấu tạo hữu cơ của tư bản không ngừng nâng cao. Theo C. Mác, đây là nguyên nhân chủ yếu gây ra vấn nạn nào?", "o": ["Lạm phát", "Tỷ suất lợi nhuận ngày càng tăng", "Năng suất lao động có xu hướng giảm", "Nhân khẩu thừa tương đối (thất nghiệp)"], "correct": "Nhân khẩu thừa tương đối (thất nghiệp)"},
+  {"ch": "de_ktct", "q": "Giá trị của hàng hóa bao gồm hai bộ phận nào?", "o": ["Giá trị sử dụng và giá trị mới", "Giá trị cũ và giá trị mới", "Giá trị sức lao động và giá trị thặng dư", "Giá trị tư liệu sản xuất và giá trị sức lao động"], "correct": "Giá trị cũ và giá trị mới"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng về xu hướng biến đổi của tiền công thực tế.", "o": ["Tỷ lệ thuận với giá cả hàng hoá tư liệu tiêu dùng và dịch vụ", "Biến đổi cùng chiều với lạm phát", "Tỷ lệ nghịch với tiền công danh nghĩa", "Biến đổi ngược chiều với lạm phát"], "correct": "Biến đổi ngược chiều với lạm phát"},
+  {"ch": "de_ktct", "q": "Chọn phương án SAI về tập trung tư bản.", "o": ["Tập trung tư bản không làm cho tư bản xã hội tăng", "Tập trung tư bản làm cho quy mô giá trị thặng dư ngày càng giảm", "Tập trung tư bản phản ánh quan hệ trực tiếp giữa các nhà tư bản với nhau", "Tập trung tư bản là sự hợp nhất nhiều tư bản cá biệt nhỏ thành một tư bản cá biệt lớn"], "correct": "Tập trung tư bản làm cho quy mô giá trị thặng dư ngày càng giảm"},
+  {"ch": "de_ktct", "q": "Tư bản sử dụng và tư bản tiêu dùng thuộc phạm trù tư bản nào?", "o": ["Tư bản cho vay", "Tư bản lưu động", "Tư bản cố định", "Tư bản tiền tệ"], "correct": "Tư bản cố định"},
+  {"ch": "de_ktct", "q": "Một doanh nghiệp thuê công nhân làm việc trong một ngày là 8 giờ. Biết rằng trong ngày lao động, người công nhân chỉ cần dành ¼ là thời gian lao động tất yếu. Hỏi tỷ suất  giá trị thặng dư của doanh nghiệp trên là bao nhiêu?", "o": ["200%", "300%", "100%", "400%"], "correct": "300%"},
+  {"ch": "de_ktct", "q": "Chọn phương án đúng về mối quan hệ giữa tiền công thực tế với tiền công danh nghĩa và giá cả hàng hóa.", "o": ["Tiền công thực tế tỷ lệ thuận với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ.", "Tiền công thực tế tỷ lệ nghịch với tiền công danh nghĩa và tỷ lệ thuận với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ.", "Tiền công thực tế tỷ lệ nghịch với tiền công danh nghĩa.", "Tiền công thực tế tỷ lệ thuận với tiền công danh nghĩa và tỷ lệ nghịch với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ."], "correct": "Tiền công thực tế tỷ lệ thuận với tiền công danh nghĩa và tỷ lệ nghịch với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ."},
+  {"ch": "de_ktct", "q": "Quá trình sản xuất kinh doanh trong một năm, nhà tư bản đã đầu tư quy mô tư bản là 800 triệu, trong đó chi phí về tiền công là 300 triệu, giá trị mới tạo ra trong năm là 700 triệu. Hỏi giá trị của toàn bộ sản phẩm được tạo ra trong một năm là bao nhiêu?", "o": ["1 tỷ 200 triệu", "1 tỷ 800 triệu", "1 tỷ 500 triệu", "1 tỷ 100 triệu"], "correct": "1 tỷ 200 triệu"},
+  {"ch": "de_ktct", "q": "Xuất khẩu tư bản trở thành phổ biến là đặc điểm của CNTB giai đoạn nào?", "o": ["Giai đoạn độc quyền", "Giai đoạn tích lũy nguyên thủy", "Giai đoạn tự do cạnh tranh", "Giai đoạn phát triển hiệp tác lao động giản đơn"], "correct": "Giai đoạn độc quyền"},
+  {"ch": "de_ktct", "q": "Nguyên nhân cơ bản nào thúc đẩy CNTB chuyển từ giai đoạn tự do cạnh tranh sang giai đoạn độc quyền?", "o": ["Cuộc đấu tranh của giai cấp công nhân và nhân dân lao động", "Sự can thiệp của nhà nước tư sản", "Sự tập trung sản xuất dưới tác động của cách mạng khoa học-công nghệ", "Cạnh tranh quốc tế"], "correct": "Sự tập trung sản xuất dưới tác động của cách mạng khoa học-công nghệ"},
+  {"ch": "de_ktct", "q": "Nguồn vốn nào mà quốc gia thu nhận có nghĩa vụ phải trả nợ?", "o": ["Cả FDI và ODA", "ODA", "FDI", "Vốn liên doanh của nước ngoài"], "correct": "ODA"},
+  {"ch": "de_ktct", "q": "Bản chất của độc quyền Nhà nước trong chủ nghĩa tư bản là gì ?", "o": ["Một hình thức vận động mới của quan hệ sản xuất TBCN", "Một phương thức sản xuất mới", "Một hình thái kinh tế - xã hội mới", "Một chế độ chính trị mới của chủ nghĩa tư bản"], "correct": "Một hình thức vận động mới của quan hệ sản xuất TBCN"},
+  {"ch": "de_ktct", "q": "Cơ chế điều tiết kinh tế độc quyền nhà nước là sự dung hợp của những yếu tố nào?", "o": ["Thị trường và độc quyền tư nhân", "Độc quyền tư nhân và công cụ tiền tệ", "Thị trường, độc quyền tư nhân và điều tiết của nhà nước", "Độc quyền nhà nước và công cụ chính sách"], "correct": "Thị trường, độc quyền tư nhân và điều tiết của nhà nước"},
+  {"ch": "de_ktct", "q": "Yếu tố tiên quyết bảo đảm tính định hướng xã hội chủ nghĩa của nền kinh tế thị trường ở Việt Nam là gì?", "o": ["Sự quản lý của Nhà nước pháp quyền xã hội chủ nghĩa", "Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Sự hội nhập kinh tế quốc tế", "Sự phát triển khoa học công nghệ"], "correct": "Sự lãnh đạo của Đảng Cộng sản Việt Nam"},
+  {"ch": "de_ktct", "q": "Chọn phương án thích hợp với dấu […]: Các doanh nghiệp nhà nước chỉ đầu tư vào những ngành kinh tế then chốt, vừa chi phối được nền kinh tế, vừa đảm bảo an ninh, quốc phòng và phục vụ [...]", "o": ["Lợi ích tư nhân", "Lợi ích công cộng", "Lợi ích nhóm", "Lợi ích của doanh nghiệp nhà nước"], "correct": "Lợi ích công cộng"},
+  {"ch": "de_ktct", "q": "Nội dung kinh tế của sở hữu được biểu hiện trực tiếp và trước hết bằng khía cạnh nào?", "o": ["Hoạt động khai thác đối tượng sở hữu", "Chi phí kinh tế mà chủ thể sở hữu phải chi trả để duy trì sở hữu", "Lợi ích kinh tế mà chủ thể sở hữu sẽ được thụ hưởng", "Hoạt động sử dụng đối tượng sở hữu"], "correct": "Lợi ích kinh tế mà chủ thể sở hữu sẽ được thụ hưởng"},
+  {"ch": "de_ktct", "q": "Chọn phương án thích hợp với dấu […]: Kinh tế thị trường định hướng XHCN ở Việt Nam là nền kinh tế thị trường có nhiều hình thức sở hữu, nhiều thành phần kinh tế, trong đó kinh tế tư nhân là [...]", "o": ["Then chốt", "Chủ đạo", "Động lực quan trọng", "Nền tảng"], "correct": "Động lực quan trọng"},
+  {"ch": "de_ktct", "q": "Những hình thức phân phối nào phản ánh tính định hướng xã hội chủ nghĩa của nền kinh tế thị trường?", "o": ["Phân phối theo lao động, hiệu quả kinh tế và mức đóng góp vốn", "Phân phối theo lao động, mức đóng góp vốn và các nguồn lực khác", "Phân phối theo lao động, hiệu quả kinh tế và phúc lợi xã hội", "Phân phối theo lao động, mức đóng góp vốn và phúc lợi xã hội"], "correct": "Phân phối theo lao động, hiệu quả kinh tế và phúc lợi xã hội"},
+  {"ch": "de_ktct", "q": "Chọn phương án thích hợp với dấu […]: Đặc trưng của hội nhập kinh tế quốc tế là sự hình thành các [...] quốc tế và khu vực để tạo ra sân chơi chung cho các nước", "o": ["Liên hiệp quân sự", "Liên minh chính trị", "Liên kết kinh tế", "Liên minh quốc phòng"], "correct": "Liên kết kinh tế"},
+  {"ch": "de_ktct", "q": "Nghiên cứu về cách mạng công nghiệp lần thứ nhất, C. Mác đã khái quát tính quy luật của cách mạng công nghiệp gồm ba giai đoạn phát triển theo thứ tự nào?", "o": ["Hiệp tác giản đơn, đại công nghiệp và công trường thủ công", "Công trường thủ công, hiệp tác giản đơn và đại công nghiệp", "Hiệp tác giản đơn, công trường thủ công và đại công nghiệp", "Công trường thủ công, đại công nghiệp và hiệp tác giản đơn"], "correct": "Hiệp tác giản đơn, công trường thủ công và đại công nghiệp"},
+  {"ch": "de_ktct", "q": "Trong hệ thống cơ cấu kinh tế, loại cơ cấu nào giữ vị trí quan trọng nhất, phản ánh trình độ phát triển của nền kinh tế và là kết quả của quá trình thực hiện công nghiệp hóa, hiện đại hóa?", "o": ["Cơ cấu vùng kinh tế", "Cơ cấu ngành kinh tế", "Cơ cấu thành phần kinh tế", "Cơ cấu lao động"], "correct": "Cơ cấu ngành kinh tế"},
+  {"ch": "de_ktct", "q": "Cách mạng Công nghiệp 4.0 diễn ra trên 3 lĩnh vực chính gồm Công nghệ sinh học, Kỹ thuật số và Vật lý. Trong đó, 3 yếu tố cốt lõi của lĩnh vực Kỹ thuật số là gì?", "o": ["In 3D, Trí tuệ nhân tạo (AI), Vạn vật kết nối – Internet of Things (IoT)", "In 3D, Vạn vật kết nối – Internet of Things (IoT), Dữ liệu lớn (Big Data)", "Trí tuệ nhân tạo (AI), Vạn vật kết nối – Internet of Things (IoT), Dữ liệu lớn (Big Data).", "Trí tuệ nhân tạo (AI), Công nghệ Sinh học, Dữ liệu lớn (Big Data)."], "correct": "Trí tuệ nhân tạo (AI), Vạn vật kết nối – Internet of Things (IoT), Dữ liệu lớn (Big Data)."},
+  {"ch": "de_2301", "q": "Chọn phương án đúng trong các nhận định sau.", "o": ["Lao động trừu tượng chỉ có ở người có trình độ cao", "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới nhưng không tham gia tạo thành giá trị mới của sản phẩm", "Lao động của người không qua đào tạo chỉ là lao động cụ thể", "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới và tham gia tạo thành giá trị mới của sản phẩm"], "correct": "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới nhưng không tham gia tạo thành giá trị mới của sản phẩm"},
+  {"ch": "de_2301", "q": "Chọn phương án SAI về mối quan hệ giữa các phạm trù tư bản.", "o": ["Tư bản khả biến hẹp hơn tư bản lưu động", "Tư bản cố định rộng hơn tư bản bất biến", "Tư bản bất biến rộng hơn tư bản cố định", "Tư bản lưu động rộng hơn tư bản khả biến"], "correct": "Tư bản cố định rộng hơn tư bản bất biến"},
+  {"ch": "de_2301", "q": "Hãy xác định giá trị hàng hoá với những dữ liệu sau đây: trình độ bóc lột là 200%; cấu tạo hữu cơ của tư bản là 7:1; giá trị thặng dư trong hàng hóa là 8.000 USD và tư bản cố định hao mòn hoàn toàn trong 1 chu kỳ sản xuất.", "o": ["1.200.000 USD", "1.600.000 USD", "30.000 USD", "40.000 USD"], "correct": "40.000 USD"},
+  {"ch": "de_2301", "q": "Trong 8 giờ sản xuất được 16 sản phẩm có tổng giá trị là 80 USD. Hỏi giá trị tổng sản phẩm làm ra trong ngày và giá trị của 1 sản phẩm là bao nhiêu USD, nếu năng suất lao động tăng lên 2 lần?", "o": ["Tổng giá trị sản phẩm là 160 USD và giá trị 1 sản phẩm là 2.5 USD", "Tổng giá trị sản phẩm là 160 USD và giá trị 1 sản phẩm là 5 USD", "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 2.5 USD", "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 5 USD"], "correct": "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 2.5 USD"},
+  {"ch": "de_2301", "q": "Thời gian đòi hỏi để sản xuất ra một giá trị sử dụng nào đó trong những điều kiện bình thường của xã hội với trình độ thành thạo trung bình, cường độ lao động trung bình, được gọi là gì?", "o": ["Thời gian lao động thặng dư", "Thời gian lưu thông hàng hoá", "Thời gian lao động cá biệt", "Thời gian lao động xã hội cần thiết"], "correct": "Thời gian lao động xã hội cần thiết"},
+  {"ch": "de_2301", "q": "Nhân tố nào có ảnh hưởng ngược chiều với tỷ suất lợi nhuận?", "o": ["Tốc độ chu chuyển của tư bản", "Cấu tạo hữu cơ của tư bản", "Lợi nhuận", "Tỷ suất giá trị thặng dư"], "correct": "Cấu tạo hữu cơ của tư bản"},
+  {"ch": "de_2301", "q": "Đòn bẩy mạnh mẽ thúc đẩy tập trung sản xuất là sự phát triển của hệ thống nào?", "o": ["Thuộc địa", "Doanh nghiệp vừa và nhỏ", "Thương mại", "Tín dụng"], "correct": "Tín dụng"},
+  {"ch": "de_2301", "q": "Trong kinh tế thị trường, chủ thể nào có nhiệm vụ khắc phục những khuyết tật của thị trường?", "o": ["Nhà phân phối", "Người sản xuất", "Người tiêu dùng", "Nhà nước"], "correct": "Nhà nước"},
+  {"ch": "de_2301", "q": "Chọn phương án SAI về giá trị hàng hóa.", "o": ["Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị thặng dư", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị mới", "Giá trị hàng hoá = giá trị cũ + giá trị mới", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị sức lao động + giá trị thặng dư"], "correct": "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị thặng dư"},
+  {"ch": "de_2301", "q": "Trong hệ thống cơ cấu kinh tế, loại cơ cấu nào giữ vị trí quan trọng nhất, phản ánh trình độ phát triển của nền kinh tế và là kết quả của quá trình thực hiện công nghiệp hóa, hiện đại hóa?", "o": ["Cơ cấu thành phần kinh tế", "Cơ cấu lao động", "Cơ cấu ngành kinh tế", "Cơ cấu vùng kinh tế"], "correct": "Cơ cấu ngành kinh tế"},
+  {"ch": "de_2301", "q": "Bộ phận tư bản trực tiếp tạo ra giá trị thặng dư, được gọi là gì?", "o": ["Tư bản khả biến", "Tư bản bất biến", "Tư bản cố định", "Tư bản lưu động"], "correct": "Tư bản khả biến"},
+  {"ch": "de_2301", "q": "Khi xuất hiện phạm trù chi phí sản xuất thì công thức giá trị hàng hóa G = c + (v+m) sẽ chuyển hóa thành phương án nào?", "o": ["G = c + m", "G = k + m", "G = k + p", "G = v + m"], "correct": "G = k + m"},
+  {"ch": "de_2301", "q": "Chọn phương án đúng.", "o": ["Lao động trừu tượng chỉ có trong các nước có nền kinh tế phát triển", "Lao động cụ thể tạo ra tính hữu ích của sản phẩm", "Lao động trừu tượng chỉ có ở người có trình độ cao", "Lao động cụ thể được thực hiện trước lao động trừu tượng"], "correct": "Lao động cụ thể tạo ra tính hữu ích của sản phẩm"},
+  {"ch": "de_2301", "q": "Mục đích nghiên cứu ở cấp độ cao nhất của kinh tế chính trị Mác - Lênin là gì?", "o": ["Phát hiện ra sự thay đổi của GDP, tỉ lệ thất nghiệp, chỉ số giá cả trong nền kinh tế", "Phát hiện ra quy luật chi phối quan hệ giữa người với người trong sản xuất và trao đổi", "Phát hiện ra động cơ hành vi của các chủ thể kinh tế đơn lẻ như công ty và người tiêu dùng", "Phát hiện ra các tiêu chí để lựa chọn chiến lược phát triển kinh tế ở các nước đang phát triển"], "correct": "Phát hiện ra quy luật chi phối quan hệ giữa người với người trong sản xuất và trao đổi"},
+  {"ch": "de_2301", "q": "Kinh tế chính trị Mác-Lênin kế thừa và phát triển trực tiếp những thành tựu của lý luận kinh tế nào?", "o": ["Chủ nghĩa trọng nông", "Kinh tế chính trị tư sản cổ điển Anh", "Lý thuyết kinh tế về hành vi của người sản xuất, người tiêu dùng", "Chủ nghĩa trọng thương"], "correct": "Kinh tế chính trị tư sản cổ điển Anh"},
+  {"ch": "de_2301", "q": "Chọn phương án đúng về những hình thức là biểu hiện của giá trị thặng dư.", "o": ["Lợi nhuận, lợi tức, địa tô", "Địa tô, lợi nhuận, tiền lương", "Tiền lương, lợi tức, địa tô", "Tiền lương, lợi tức, lợi nhuận"], "correct": "Lợi nhuận, lợi tức, địa tô"},
+  {"ch": "de_2301", "q": "Chọn phương án thích hợp với dấu […]: Kinh tế thị trường định hướng XHCN ở Việt Nam là nền kinh tế thị trường có nhiều hình thức sở hữu, nhiều thành phần kinh tế, trong đó kinh tế nhà nước giữ vai trò [...]", "o": ["Động lực", "Chủ đạo", "Nền tảng", "Then chốt"], "correct": "Chủ đạo"},
+  {"ch": "de_2301", "q": "Điểm giống nhau của phương pháp sản xuất giá trị thăng dư tuyệt đối và phương pháp sản xuất giá trị thặng dư tương đối là gì?", "o": ["Đều làm giảm giá trị sức lao động của công nhân", "Đều làm cho công nhân tốn sức lao động nhiều hơn", "Đều làm tăng tỷ suất giá trị thặng dư", "Đều làm giảm độ dài ngày lao động"], "correct": "Đều làm tăng tỷ suất giá trị thặng dư"},
+  {"ch": "de_2301", "q": "Công nghiệp hóa ở nước Anh thế kỷ XVIII là mô hình nào?", "o": ["Mô hình công nghiệp hóa nhảy vọt", "Mô hình công nghiệp hoá cổ điển", "Mô hình công nghiệp hoá phi cổ điển", "Mô hình công nghiệp hóa kế hoạch hóa tập trung"], "correct": "Mô hình công nghiệp hoá cổ điển"},
+  {"ch": "de_2301", "q": "Dựa vào căn cứ nào để chia tư bản thành tư bản bất biến và tư bản khả biến?", "o": ["Tốc độ chu chuyển của tư bản", "Phương thức chuyển giá trị các bộ phận tư bản sang sản phẩm", "Vai trò của hàng hóa sức lao động trong quá trình sản xuất giá trị thặng dư", "Tính hai mặt của lao động sản xuất hàng hóa"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_2301", "q": "Điểm giống nhau của tích tụ tư bản và tập trung tư bản là gì?", "o": ["Đều làm cho quy mô giá trị thặng dư giảm", "Có nguồn gốc trực tiếp giống nhau.", "Đều làm tăng quy mô tư bản xã hội", "Đều làm tăng quy mô tư bản cá biệt"], "correct": "Đều làm tăng quy mô tư bản cá biệt"},
+  {"ch": "de_2301", "q": "Chọn phương án thích hợp với dấu […]: Các doanh nghiệp nhà nước chỉ đầu tư vào những ngành kinh tế [...], vừa chi phối được nền kinh tế, vừa đảm bảo an ninh, quốc phòng và phục vụ lợi ích[...]", "o": ["Phổ biến - công cộng", "Phổ biến - tư nhân", "Then chốt - tư nhân", "Then chốt - công cộng"], "correct": "Then chốt - công cộng"},
+  {"ch": "de_2301", "q": "Các quy luật kinh tế sẽ biến đổi như thế nào khi CNTB chuyển sang giai đoạn độc quyền?", "o": ["Các quy luật kinh tế trong giai đoạn tự do cạnh tranh của CNTB bị phủ định", "Các quy luật kinh tế không thay đổi", "Các quy luật kinh tế của sản xuất hàng hóa và của CNTB có hình thức biểu hiện mới", "Các quy luật kinh tế của sản xuất hàng hóa bị phủ định"], "correct": "Các quy luật kinh tế của sản xuất hàng hóa và của CNTB có hình thức biểu hiện mới"},
+  {"ch": "de_2301", "q": "Yếu tố nào thuộc tư bản lưu động?", "o": ["Máy móc", "Nhà xưởng", "Tiền lương", "Đất đai làm mặt bằng sản xuất"], "correct": "Tiền lương"},
+  {"ch": "de_2301", "q": "Chọn phương án đúng về mối quan hệ giữa p và m khi hàng hóa được bán với giá cả bằng giá trị.", "o": ["p < m", "p > m", "p = m", "p = 0"], "correct": "p = m"},
+  {"ch": "de_2301", "q": "Chọn phương án đúng về xu hướng biến đổi của tiền công thực tế.", "o": ["Tỷ lệ nghịch với tiền công danh nghĩa", "Biến đổi ngược chiều với lạm phát", "Tỷ lệ thuận với giá cả hàng hoá tư liệu tiêu dùng và dịch vụ", "Biến đổi cùng chiều với lạm phát"], "correct": "Biến đổi ngược chiều với lạm phát"},
+  {"ch": "de_2301", "q": "Chọn phương án SAI về kinh tế thị trường", "o": ["Sự hình thành kinh tế thị trường là khách quan trong lịch sử", "Kinh tế thị trường là sản phẩm lịch sử riêng có của chủ nghĩa tư bản", "Kinh tế thị trường trải qua quá trình phát triển ở các trình độ khác nhau", "Kinh tế thị trường là sản phẩm của văn minh nhân loại"], "correct": "Kinh tế thị trường là sản phẩm lịch sử riêng có của chủ nghĩa tư bản"},
+  {"ch": "de_2301", "q": "Lợi nhuận có nguồn gốc từ yếu tố nào?", "o": ["Lao động cụ thể", "Lao động quá khứ", "Lao động không được trả công", "Lao động phức tạp"], "correct": "Lao động không được trả công"},
+  {"ch": "de_2301", "q": "Cạnh tranh giữa các ngành xảy ra khi có sự khác nhau về yếu tố nào?", "o": ["Cung cầu các loại hàng hoá", "Lợi nhuận siêu ngạch", "Tỷ suất lợi nhuận", "Giá trị thặng dư siêu ngạch"], "correct": "Tỷ suất lợi nhuận"},
+  {"ch": "de_2301", "q": "Nguyên nhân cơ bản nào thúc đẩy CNTB chuyển từ giai đoạn tự do cạnh tranh sang giai đoạn độc quyền?", "o": ["Cuộc đấu tranh của giai cấp công nhân và nhân dân lao động", "Cạnh tranh quốc tế", "Sự tập trung sản xuất dưới tác động của cách mạng khoa học-công nghệ", "Sự can thiệp của nhà nước tư sản"], "correct": "Sự tập trung sản xuất dưới tác động của cách mạng khoa học-công nghệ"},
+  {"ch": "de_2301", "q": "Chọn phương án SAI trong các nhận định sau.", "o": ["Giá trị của hàng hóa được tạo ra thông qua trao đổi, mua bán trên thị trường", "Giá trị của hàng hóa được thực hiện thông qua trao đổi, mua bán trên thị trường", "Thị trường là cầu nối giữa sản xuất với tiêu dùng", "Thị trường thông tin, định hướng cho nhu cầu sản xuất kinh doanh"], "correct": "Giá trị của hàng hóa được tạo ra thông qua trao đổi, mua bán trên thị trường"},
+  {"ch": "de_2301", "q": "Phát hiện nào là cơ sở để C. Mác phân tích một cách khoa học sự sản xuất giá trị thặng dư?", "o": ["Hai thuộc tính của hàng hóa", "Mâu thuẫn giữa giá trị sử dụng với giá trị", "Tính hai mặt của lao động sản xuất hàng hóa", "Mâu thuẫn giữa lao động tư nhân với lao động xã hội"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_2301", "q": "Yếu tố tiên quyết bảo đảm tính định hướng xã hội chủ nghĩa của nền kinh tế thị trường ở Việt Nam là gì?", "o": ["Sự quản lý của Nhà nước pháp quyền xã hội chủ nghĩa", "Sự hội nhập kinh tế quốc tế", "Sự lãnh đạo của Đảng Cộng sản Việt Nam", "Sự phát triển khoa học công nghệ"], "correct": "Sự lãnh đạo của Đảng Cộng sản Việt Nam"},
+  {"ch": "de_2301", "q": "Chọn phương án thích hợp với dấu […]: Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế hướng tới từng bước xác lập một xã hội mà ở đó dân giàu, nước mạnh, [...], công bằng, văn minh.", "o": ["Dân chủ", "Dân tuý", "Dân sự", "Dân quyền"], "correct": "Dân chủ"},
+  {"ch": "de_2301", "q": "Sự phát triển đa dạng về nhu cầu của chủ thể nào là động lực quan trọng, ảnh hưởng trực tiếp đến sản xuất?", "o": ["Người tiêu dùng", "Nhà nước", "Người sản xuất", "Thương nhân, trung gian môi giới"], "correct": "Người tiêu dùng"},
+  {"ch": "de_2301", "q": "Phát triển kinh tế thị trường định hướng XHCN cần thực hiện quá trình công nghiệp hoá, hiện đại hoá gắn với phát triển nền kinh tế nào?", "o": ["Kinh tế tri thức", "Kinh tế tập trung, bao cấp", "Kinh tế tự cung tự cấp", "Kinh tế cộng sản thời chiến"], "correct": "Kinh tế tri thức"},
+  {"ch": "de_2301", "q": "Chọn phương án đúng về mối quan hệ giữa tăng trưởng kinh tế và công bằng xã hội trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:", "o": ["Có thể “hy sinh” tiến bộ và công bằng xã hội để chạy theo tăng trưởng kinh tế đơn thuần.", "Gắn kết ngay trong từng chính sách, chiến lược, quy hoạch, kế hoạch và từng giai đoạn phát triển của kinh tế thị trường.", "Chỉ đợi tới khi có nền kinh tế phát triển cao mới thực hiện tiến bộ và công bằng xã hội", "Chỉ giải quyết công bằng xã hội khi tác động tiêu cực của cơ chế thị trường đã làm gay gắt các vấn đề xã hội, tạo ra bùng nổ các vấn đề xã hội, đe dọa sự tồn vong của chế độ"], "correct": "Gắn kết ngay trong từng chính sách, chiến lược, quy hoạch, kế hoạch và từng giai đoạn phát triển của kinh tế thị trường."},
+  {"ch": "de_2301", "q": "Chọn phương án thích hợp với dấu […]: Để đẩy mạnh công nghiệp hóa, hiện đại hóa nông nghiệp, nông thôn, cần phát triển nông, lâm, ngư nghiệp gắn với [...]", "o": ["Công nghiệp khai thác khoáng sản", "Công nghiệp chế tạo", "Công nghiệp nặng", "Công nghiệp chế biến"], "correct": "Công nghiệp chế biến"},
+  {"ch": "de_2301", "q": "Tích lũy tư bản làm cho cấu tạo hữu cơ của tư bản không ngừng nâng cao. Theo C. Mác, đây là nguyên nhân chủ yếu gây ra vấn nạn nào?", "o": ["Năng suất lao động có xu hướng giảm", "Tỷ suất lợi nhuận ngày càng tăng", "Nhân khẩu thừa tương đối (thất nghiệp)", "Lạm phát"], "correct": "Nhân khẩu thừa tương đối (thất nghiệp)"},
+  {"ch": "de_2301", "q": "Quy luật kinh tế nào điều tiết một cách khách quan mối quan hệ ganh đua kinh tế giữa các chủ thể trong sản xuất và trao đổi hàng hoá?", "o": ["Lưu thông tiền tệ", "Tăng năng suất lao động", "Cung - Cầu", "Cạnh tranh"], "correct": "Cạnh tranh"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng.", "o": ["Lao động trừu tượng chỉ có ở người có trình độ cao", "Lao động cụ thể được thực hiện trước lao động trừu tượng", "Lao động cụ thể tạo ra tính hữu ích của sản phẩm", "Lao động trừu tượng chỉ có trong các nước có nền kinh tế phát triển"], "correct": "Lao động cụ thể tạo ra tính hữu ích của sản phẩm"},
+  {"ch": "de_2302", "q": "Điểm giống nhau của tích tụ tư bản và tập trung tư bản là gì?", "o": ["Đều làm tăng quy mô tư bản xã hội", "Đều làm cho quy mô giá trị thặng dư giảm", "Đều làm tăng quy mô tư bản cá biệt", "Có nguồn gốc trực tiếp giống nhau."], "correct": "Đều làm tăng quy mô tư bản cá biệt"},
+  {"ch": "de_2302", "q": "Kết quả của việc tăng năng suất lao động là gì?", "o": ["Giá trị sử dụng một đơn vị hàng hóa giảm.", "Giá trị của một đơn vị hàng hóa không đổi", "Giá trị của một đơn vị hàng hóa tăng", "Giá trị của một đơn vị hàng hóa giảm"], "correct": "Giá trị của một đơn vị hàng hóa giảm"},
+  {"ch": "de_2302", "q": "Trong hệ thống cơ cấu kinh tế, loại cơ cấu nào giữ vị trí quan trọng nhất, phản ánh trình độ phát triển của nền kinh tế và là kết quả của quá trình thực hiện công nghiệp hóa, hiện đại hóa?", "o": ["Cơ cấu lao động", "Cơ cấu thành phần kinh tế", "Cơ cấu ngành kinh tế", "Cơ cấu vùng kinh tế"], "correct": "Cơ cấu ngành kinh tế"},
+  {"ch": "de_2302", "q": "Kinh tế chính trị Mác-Lênin kế thừa và phát triển trực tiếp những thành tựu của lý luận kinh tế nào?", "o": ["Lý thuyết kinh tế về hành vi của người sản xuất, người tiêu dùng", "Chủ nghĩa trọng nông", "Chủ nghĩa trọng thương", "Kinh tế chính trị tư sản cổ điển Anh"], "correct": "Kinh tế chính trị tư sản cổ điển Anh"},
+  {"ch": "de_2302", "q": "Yếu tố nào thuộc tư bản lưu động?", "o": ["Máy móc", "Đất đai làm mặt bằng sản xuất", "Nhà xưởng", "Tiền lương"], "correct": "Tiền lương"},
+  {"ch": "de_2302", "q": "Chọn phương án SAI về giá trị hàng hóa.", "o": ["Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị thặng dư", "Giá trị hàng hoá = giá trị cũ + giá trị mới", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị mới", "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị sức lao động + giá trị thặng dư"], "correct": "Giá trị hàng hóa = giá trị tư liệu sản xuất + giá trị thặng dư"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng về mối quan hệ giữa tiền công thực tế với tiền công danh nghĩa và giá cả hàng hóa.", "o": ["Tiền công thực tế tỷ lệ thuận với tiền công danh nghĩa và tỷ lệ nghịch với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ.", "Tiền công thực tế tỷ lệ nghịch với tiền công danh nghĩa và tỷ lệ thuận với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ.", "Tiền công thực tế tỷ lệ nghịch với tiền công danh nghĩa.", "Tiền công thực tế tỷ lệ thuận với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ."], "correct": "Tiền công thực tế tỷ lệ thuận với tiền công danh nghĩa và tỷ lệ nghịch với giá cả hàng hóa tư liệu tiêu dùng và dịch vụ."},
+  {"ch": "de_2302", "q": "Thời gian đòi hỏi để sản xuất ra một giá trị sử dụng nào đó trong những điều kiện bình thường của xã hội với trình độ thành thạo trung bình, cường độ lao động trung bình, được gọi là gì?", "o": ["Thời gian lao động cá biệt", "Thời gian lao động thặng dư", "Thời gian lưu thông hàng hoá", "Thời gian lao động xã hội cần thiết"], "correct": "Thời gian lao động xã hội cần thiết"},
+  {"ch": "de_2302", "q": "Tiền công tư bản chủ nghĩa là gì?", "o": ["Giá trị sức lao động", "Giá cả sức lao động", "Giá trị của lao động", "Giá cả của phương thức lao động"], "correct": "Giá cả sức lao động"},
+  {"ch": "de_2302", "q": "Hãy xác định giá trị hàng hoá với những dữ liệu sau đây: trình độ bóc lột là 200%; cấu tạo hữu cơ của tư bản là 7:1; giá trị thặng dư trong hàng hóa là 8.000 USD và tư bản cố định hao mòn hoàn toàn trong 1 chu kỳ sản xuất.", "o": ["1.600.000 USD", "30.000 USD", "40.000 USD", "1.200.000 USD"], "correct": "40.000 USD"},
+  {"ch": "de_2302", "q": "Dựa vào căn cứ nào để chia tư bản thành tư bản bất biến và tư bản khả biến?", "o": ["Tốc độ chu chuyển của tư bản", "Vai trò của hàng hóa sức lao động trong quá trình sản xuất giá trị thặng dư", "Phương thức chuyển giá trị các bộ phận tư bản sang sản phẩm", "Tính hai mặt của lao động sản xuất hàng hóa"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_2302", "q": "Chọn phương án SAI trong các nhận định sau.", "o": ["Thị trường là cầu nối giữa sản xuất với tiêu dùng", "Giá trị của hàng hóa được tạo ra thông qua trao đổi, mua bán trên thị trường", "Giá trị của hàng hóa được thực hiện thông qua trao đổi, mua bán trên thị trường", "Thị trường thông tin, định hướng cho nhu cầu sản xuất kinh doanh"], "correct": "Giá trị của hàng hóa được tạo ra thông qua trao đổi, mua bán trên thị trường"},
+  {"ch": "de_2302", "q": "Trong kinh tế thị trường, yếu tố nào là động lực trực tiếp của các chủ thể sản xuất kinh doanh?", "o": ["Cung cầu", "Giá cả", "Lợi nhuận", "Cạnh tranh"], "correct": "Lợi nhuận"},
+  {"ch": "de_2302", "q": "Trong 8 giờ sản xuất được 16 sản phẩm có tổng giá trị là 80 USD. Hỏi giá trị tổng sản phẩm làm ra trong ngày và giá trị của 1 sản phẩm là bao nhiêu USD, nếu năng suất lao động tăng lên 2 lần?", "o": ["Tổng giá trị sản phẩm là 160 USD và giá trị 1 sản phẩm là 5 USD", "Tổng giá trị sản phẩm là 160 USD và giá trị 1 sản phẩm là 2.5 USD", "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 2.5 USD", "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 5 USD"], "correct": "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 2.5 USD"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng về mối quan hệ giữa p và m khi hàng hóa được bán với giá cả bằng giá trị.", "o": ["p = 0", "p = m", "p > m", "p < m"], "correct": "p = m"},
+  {"ch": "de_2302", "q": "Quy luật nào là biểu hiện mới của quy luật giá trị trong giai đoạn độc quyền của chủ nghĩa tư bản?", "o": ["Quy luật lợi nhuận bình quân", "Quy luật lợi nhuận độc quyền", "Quy luật giá cả sản xuất", "Quy luật giá cả độc quyền"], "correct": "Quy luật lợi nhuận độc quyền"},
+  {"ch": "de_2302", "q": "Theo Lênin, sự kết hợp về nhân sự giữa tổ chức độc quyền và Nhà nước trong chủ nghĩa tư bản được thực hiện thông qua thiết chế nào?", "o": ["Các đảng phái chính trị", "Các tổ chức kinh tế quốc tế", "Các công ty đa quốc gia", "Các tổ chức phi chính phủ"], "correct": "Các đảng phái chính trị"},
+  {"ch": "de_2302", "q": "Công nghiệp hóa ở nước Anh thế kỷ XVIII là mô hình nào?", "o": ["Mô hình công nghiệp hoá phi cổ điển", "Mô hình công nghiệp hóa kế hoạch hóa tập trung", "Mô hình công nghiệp hoá cổ điển", "Mô hình công nghiệp hóa nhảy vọt"], "correct": "Mô hình công nghiệp hoá cổ điển"},
+  {"ch": "de_2302", "q": "Nhân tố nào có ảnh hưởng ngược chiều với tỷ suất lợi nhuận?", "o": ["Tốc độ chu chuyển của tư bản", "Cấu tạo hữu cơ của tư bản", "Tỷ suất giá trị thặng dư", "Lợi nhuận"], "correct": "Cấu tạo hữu cơ của tư bản"},
+  {"ch": "de_2302", "q": "Chọn phương án thích hợp với dấu […]: Kinh tế thị trường định hướng XHCN ở Việt Nam là nền kinh tế thị trường có nhiều hình thức sở hữu, nhiều thành phần kinh tế, trong đó kinh tế nhà nước giữ vai trò [...]", "o": ["Nền tảng", "Động lực", "Chủ đạo", "Then chốt"], "correct": "Chủ đạo"},
+  {"ch": "de_2302", "q": "Nguyên nhân cơ bản nào thúc đẩy CNTB chuyển từ giai đoạn tự do cạnh tranh sang giai đoạn độc quyền?", "o": ["Cuộc đấu tranh của giai cấp công nhân và nhân dân lao động", "Cạnh tranh quốc tế", "Sự can thiệp của nhà nước tư sản", "Sự tập trung sản xuất dưới tác động của cách mạng khoa học-công nghệ"], "correct": "Sự tập trung sản xuất dưới tác động của cách mạng khoa học-công nghệ"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng về những hình thức là biểu hiện của giá trị thặng dư.", "o": ["Lợi nhuận, lợi tức, địa tô", "Địa tô, lợi nhuận, tiền lương", "Tiền lương, lợi tức, lợi nhuận", "Tiền lương, lợi tức, địa tô"], "correct": "Lợi nhuận, lợi tức, địa tô"},
+  {"ch": "de_2302", "q": "Các quy luật kinh tế sẽ biến đổi như thế nào khi CNTB chuyển sang giai đoạn độc quyền?", "o": ["Các quy luật kinh tế của sản xuất hàng hóa và của CNTB có hình thức biểu hiện mới", "Các quy luật kinh tế của sản xuất hàng hóa bị phủ định", "Các quy luật kinh tế trong giai đoạn tự do cạnh tranh của CNTB bị phủ định", "Các quy luật kinh tế không thay đổi"], "correct": "Các quy luật kinh tế của sản xuất hàng hóa và của CNTB có hình thức biểu hiện mới"},
+  {"ch": "de_2302", "q": "Chọn phương án SAI về kinh tế thị trường", "o": ["Kinh tế thị trường là sản phẩm lịch sử riêng có của chủ nghĩa tư bản", "Kinh tế thị trường trải qua quá trình phát triển ở các trình độ khác nhau", "Kinh tế thị trường là sản phẩm của văn minh nhân loại", "Sự hình thành kinh tế thị trường là khách quan trong lịch sử"], "correct": "Kinh tế thị trường là sản phẩm lịch sử riêng có của chủ nghĩa tư bản"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng về mối quan hệ giữa tăng trưởng kinh tế và công bằng xã hội trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:", "o": ["Chỉ đợi tới khi có nền kinh tế phát triển cao mới thực hiện tiến bộ và công bằng xã hội", "Gắn kết ngay trong từng chính sách, chiến lược, quy hoạch, kế hoạch và từng giai đoạn phát triển của kinh tế thị trường.", "Chỉ giải quyết công bằng xã hội khi tác động tiêu cực của cơ chế thị trường đã làm gay gắt các vấn đề xã hội, tạo ra bùng nổ các vấn đề xã hội, đe dọa sự tồn vong của chế độ", "Có thể “hy sinh” tiến bộ và công bằng xã hội để chạy theo tăng trưởng kinh tế đơn thuần."], "correct": "Gắn kết ngay trong từng chính sách, chiến lược, quy hoạch, kế hoạch và từng giai đoạn phát triển của kinh tế thị trường."},
+  {"ch": "de_2302", "q": "Quy luật kinh tế nào điều tiết một cách khách quan mối quan hệ ganh đua kinh tế giữa các chủ thể trong sản xuất và trao đổi hàng hoá?", "o": ["Cung - Cầu", "Lưu thông tiền tệ", "Tăng năng suất lao động", "Cạnh tranh"], "correct": "Cạnh tranh"},
+  {"ch": "de_2302", "q": "Chọn phương án thích hợp với dấu […]: Các doanh nghiệp nhà nước chỉ đầu tư vào những ngành kinh tế [...], vừa chi phối được nền kinh tế, vừa đảm bảo an ninh, quốc phòng và phục vụ lợi ích[...]", "o": ["Then chốt - tư nhân", "Then chốt - công cộng", "Phổ biến - tư nhân", "Phổ biến - công cộng"], "correct": "Then chốt - công cộng"},
+  {"ch": "de_2302", "q": "Mục đích nghiên cứu ở cấp độ cao nhất của kinh tế chính trị Mác - Lênin là gì?", "o": ["Phát hiện ra sự thay đổi của GDP, tỉ lệ thất nghiệp, chỉ số giá cả trong nền kinh tế", "Phát hiện ra quy luật chi phối quan hệ giữa người với người trong sản xuất và trao đổi", "Phát hiện ra động cơ hành vi của các chủ thể kinh tế đơn lẻ như công ty và người tiêu dùng", "Phát hiện ra các tiêu chí để lựa chọn chiến lược phát triển kinh tế ở các nước đang phát triển"], "correct": "Phát hiện ra quy luật chi phối quan hệ giữa người với người trong sản xuất và trao đổi"},
+  {"ch": "de_2302", "q": "Khái niệm nào đề cập đến một bộ phận của giá trị mới dôi ra ngoài giá trị sức lao động, là kết quả lao động không công của công nhân cho nhà tư bản?", "o": ["Giá trị thặng dư", "Giá trị sức lao động", "Cấu tạo hữu cơ của tư bản", "Tích tụ tư bản"], "correct": "Giá trị thặng dư"},
+  {"ch": "de_2302", "q": "Tích lũy tư bản làm cho cấu tạo hữu cơ của tư bản không ngừng nâng cao. Theo C. Mác, đây là nguyên nhân chủ yếu gây ra vấn nạn nào?", "o": ["Nhân khẩu thừa tương đối (thất nghiệp)", "Lạm phát", "Tỷ suất lợi nhuận ngày càng tăng", "Năng suất lao động có xu hướng giảm"], "correct": "Nhân khẩu thừa tương đối (thất nghiệp)"},
+  {"ch": "de_2302", "q": "Phát hiện nào là cơ sở để C. Mác phân tích một cách khoa học sự sản xuất giá trị thặng dư?", "o": ["Mâu thuẫn giữa giá trị sử dụng với giá trị", "Tính hai mặt của lao động sản xuất hàng hóa", "Hai thuộc tính của hàng hóa", "Mâu thuẫn giữa lao động tư nhân với lao động xã hội"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_2302", "q": "Sự phát triển đa dạng về nhu cầu của chủ thể nào là động lực quan trọng, ảnh hưởng trực tiếp đến sản xuất?", "o": ["Nhà nước", "Người tiêu dùng", "Thương nhân, trung gian môi giới", "Người sản xuất"], "correct": "Người tiêu dùng"},
+  {"ch": "de_2302", "q": "Chọn phương án thích hợp với dấu […]: Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế hướng tới từng bước xác lập một xã hội mà ở đó dân giàu, nước mạnh, [...], công bằng, văn minh.", "o": ["Dân quyền", "Dân tuý", "Dân chủ", "Dân sự"], "correct": "Dân chủ"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng trong các nhận định sau.", "o": ["Lao động trừu tượng chỉ có ở người có trình độ cao", "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới nhưng không tham gia tạo thành giá trị mới của sản phẩm", "Lao động của người không qua đào tạo chỉ là lao động cụ thể", "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới và tham gia tạo thành giá trị mới của sản phẩm"], "correct": "Giá trị của tư liệu sản xuất đã tiêu dùng tham gia vào quá trình tạo ra giá trị của sản phẩm mới nhưng không tham gia tạo thành giá trị mới của sản phẩm"},
+  {"ch": "de_2302", "q": "Đòn bẩy mạnh mẽ thúc đẩy tập trung sản xuất là sự phát triển của hệ thống nào?", "o": ["Tín dụng", "Thương mại", "Doanh nghiệp vừa và nhỏ", "Thuộc địa"], "correct": "Tín dụng"},
+  {"ch": "de_2302", "q": "Chọn phương án thích hợp với dấu […]: Để đẩy mạnh công nghiệp hóa, hiện đại hóa nông nghiệp, nông thôn, cần phát triển nông, lâm, ngư nghiệp gắn với [...]", "o": ["Công nghiệp chế biến", "Công nghiệp chế tạo", "Công nghiệp nặng", "Công nghiệp khai thác khoáng sản"], "correct": "Công nghiệp chế biến"},
+  {"ch": "de_2302", "q": "Chọn phương án SAI trong các nhận định sau.", "o": ["Giá trị của hàng hóa được thực hiện thông qua trao đổi, mua bán trên thị trường", "Thị trường là cầu nối giữa sản xuất với tiêu dùng", "Thị trường thông tin, định hướng cho nhu cầu sản xuất kinh doanh", "Giá trị của hàng hóa được tạo ra thông qua trao đổi, mua bán trên thị trường"], "correct": "Giá trị của hàng hóa được tạo ra thông qua trao đổi, mua bán trên thị trường"},
+  {"ch": "de_2302", "q": "Chủ thể nào có vai trò dẫn dắt tiến trình hội nhập và hỗ trợ các chủ thể khác cùng tham gia sân chơi ở khu vực và toàn cầu?", "o": ["Doanh nghiệp", "Tổ chức phi chính phủ", "Nhà nước", "Người dân"], "correct": "Nhà nước"},
+  {"ch": "de_2302", "q": "Chọn phương án đúng về đặc trưng của Cách mạng công nghiệp lần thứ tư.", "o": ["Sử dụng năng lượng điện và động cơ điện để tạo ra dây chuyền sản xuất hàng loạt", "Sử dụng năng lượng nước và hơi nước để cơ khí hoá sản xuất", "Liên kết giữa thế giới thực và ảo để thực hiện công việc thông minh và hiệu quả nhất", "Sử dụng công nghệ thông tin và máy tính để tự động hoá sản xuất"], "correct": "Liên kết giữa thế giới thực và ảo để thực hiện công việc thông minh và hiệu quả nhất"},
+  {"ch": "de_tn41", "q": "Lý luận kinh tế chính trị của C. Mác và Ph. Ăngghen được thể hiện tập trung và cô đọng nhất trong tác phẩm nào?", "o": ["Tuyên ngôn Đảng cộng sản", "Nguồn gốc sự giàu có của các dân tộc", "Tư bản", "Biểu kinh tế"], "correct": "Tư bản"},
+  {"ch": "de_tn41", "q": "Giá trị mới của sản phẩm được xác định bằng công thức:", "o": ["c + v", "v + m", "c + v + m", "c + m"], "correct": "v + m"},
+  {"ch": "de_tn41", "q": "Trong quá trình sản xuất sản phẩm, hao mòn thiết bị và máy móc là 300.000 USD. Chi phí nguyên liệu, vật liệu và nhiên liệu là 400.000 USD. Hãy xác định chi phí tư bản khả biến nếu biết rằng giá trị của 1 sản phẩm là 1.500.000 USD và trình độ bóc lột là 300%.", "o": ["100.000 USD", "200.000 USD", "250.000 USD", "300.000 USD"], "correct": "200.000 USD"},
+  {"ch": "de_tn41", "q": "“Tự do cạnh tranh đẻ ra tập trung sản xuất và sự tập trung sản xuất này khi phát triển đến mức độ nhất định, lại dẫn tới độc quyền” là kết luận của ai?", "o": ["V.I.Lênin", "Các Mác", "Ph. Ăngghen", "Hêghen"], "correct": "V.I.Lênin"},
+  {"ch": "de_tn41", "q": "Cạnh tranh trong nội bộ ngành sẽ hình thành:", "o": ["Giá trị cá biệt", "Lợi nhuận bình quân", "Giá cả sản xuất", "Giá trị thị trường"], "correct": "Giá trị thị trường"},
+  {"ch": "de_tn41", "q": "Lượng giá trị của đơn vị hàng hoá được đo bằng:", "o": ["Thời gian lao động cá biệt", "Thời gian lao động cá nhân", "Thời gian lao động tư nhân", "Thời gian lao động xã hội cần thiết"], "correct": "Thời gian lao động xã hội cần thiết"},
+  {"ch": "de_tn41", "q": "Điểm giống nhau của giá trị thặng dư tương đối và giá trị thặng dư siêu ngạch là:", "o": ["Đều dựa trên cơ sở tăng năng suất lao động cá biệt", "Đều dựa trên cơ sở tăng năng suất lao động", "Đều dựa trên cơ sở tăng cường độ lao động", "Đều dựa trên cơ sở tăng năng suất lao động xã hội"], "correct": "Đều dựa trên cơ sở tăng năng suất lao động"},
+  {"ch": "de_tn41", "q": "Chọn ý sai về tập trung tư bản:", "o": ["Làm cho tư bản xã hội tăng", "Là sự hợp nhất nhiều tư bản cá biệt nhỏ thành một tư bản cá biệt lớn", "Phản ánh quan hệ cạnh tranh giữa các nhà tư bản với nhau", "Con đường dẫn đến tập trung tư bản là do tự nguyện hoặc cạnh tranh"], "correct": "Làm cho tư bản xã hội tăng"},
+  {"ch": "de_tn41", "q": "Sự phát triển đa dạng về nhu cầu của chủ thể nào là động lực quan trọng, ảnh hưởng trực tiếp đối với sản xuất?", "o": ["Người sản xuất", "Nhà nước", "Thương nhân, trung gian môi giới", "Người tiêu dùng"], "correct": "Người tiêu dùng"},
+  {"ch": "de_tn41", "q": "Trong điều kiện ngày nay, hội nhập kinh tế quốc tế là phương thức phát triển:", "o": ["Đặc thù của các nước đang và kém phát triển", "Riêng có của các nước phát triển", "Phổ biến của các nước, nhất là các nước đang và kém phát triển", "Phổ biến của các nước, nhất là những nước phát triển"], "correct": "Phổ biến của các nước, nhất là các nước đang và kém phát triển"},
+  {"ch": "de_tn41", "q": "Yêu cầu của quy luật giá trị đòi hỏi việc sản xuất và trao đổi hàng hóa được tiến hành dựa trên cơ sở:", "o": ["Hao phí thời gian lao động cá biệt của người sản xuất hàng hóa", "Hao phí thời gian lao động xã hội cần thiết", "Hao phí thời gian lao động của người sản xuất hàng hóa", "Hao phí thời gian lao động cần thiết"], "correct": "Hao phí thời gian lao động xã hội cần thiết"},
+  {"ch": "de_tn41", "q": "Công thức tính chi phí sản xuất TBCN là:", "o": ["c + v", "k + p", "v + m", "c + v + m"], "correct": "c + v"},
+  {"ch": "de_tn41", "q": "Nguyên nhân hình thành giá trị thặng dư siêu ngạch:", "o": ["Năng suất lao động cá biệt lớn hơn năng suất lao động xã hội", "Chi phí thực tế cao hơn chi phí sản xuất TBCN", "Lợi nhuận và giá trị thặng dư chênh lệch nhau", "Sự tăng lên của cấu tạo hữu cơ"], "correct": "Năng suất lao động cá biệt lớn hơn năng suất lao động xã hội"},
+  {"ch": "de_tn41", "q": "Theo Karl Marx, “toàn bộ những năng lực thể chất và tinh thần tồn tại trong cơ thể, trong một con người đang sống, và được người đó đem ra vận dụng mỗi khi sản xuất ra một giá trị sử dụng nào đó” được gọi là:", "o": ["Sức lao động", "Lao động", "Quá trình lao động", "Cả A, B và C"], "correct": "Sức lao động"},
+  {"ch": "de_tn41", "q": "Yếu tố nào dưới đây thuộc tư bản bất biến?", "o": ["Tiền", "Máy móc, thiết bị", "Tiền lương", "A và C đúng"], "correct": "Máy móc, thiết bị"},
+  {"ch": "de_tn41", "q": "Tính chất tư nhân của lao động sản xuất hàng hóa được phản ánh qua:", "o": ["Lao động xã hội", "Lao động giản đơn", "Lao động cụ thể", "Lao động phức tạp"], "correct": "Lao động cụ thể"},
+  {"ch": "de_tn41", "q": "Sự ra đời của tư bản tài chính là kết quả của:", "o": ["Quá trình hợp nhất độc quyền ngân hàng với độc quyền công nghiệp", "Sự phát triển độc quyền ngân hàng", "Sự phát triển độc quyền công nghiệp", "Sự phát triển thị trường tài chính"], "correct": "Quá trình hợp nhất độc quyền ngân hàng với độc quyền công nghiệp"},
+  {"ch": "de_tn41", "q": "Mục đích nghiên cứu ở cấp độ cao nhất của kinh tế chính trị Mác - Lênin là gì?", "o": ["Phát hiện ra sự thay đổi của các chỉ tiêu kinh tế như GDP, tỉ lệ thất nghiệp, và các chỉ số giá cả để hiểu cách hoạt động của cả nền kinh tế", "Phát hiện ra các tiêu chí để phân tích và lựa chọn những chiến lược phát triển kinh tế ở các nước đang phát triển", "Phát hiện ra động cơ hành vi của các cá thể đơn lẻ, như công ty và cá nhân người tiêu dùng", "Phát hiện ra các quy luật chi phối các quan hệ giữa người với người trong sản xuất và trao đổi"], "correct": "Phát hiện ra các quy luật chi phối các quan hệ giữa người với người trong sản xuất và trao đổi"},
+  {"ch": "de_tn41", "q": "Giá trị thặng dư có nguồn gốc từ:", "o": ["Lao động phức tạp", "Lao động quá khứ", "Lao động cụ thể", "Lao động không được trả công"], "correct": "Lao động không được trả công"},
+  {"ch": "de_tn41", "q": "Nguồn gốc của tích lũy tư bản là:", "o": ["Sản phẩm thặng dư.", "Vốn tự có của nhà tư bản.", "Giá trị thặng dư.", "Các tư bản đã hình thành trong xã hội."], "correct": "Giá trị thặng dư."},
+  {"ch": "de_tn41", "q": "Khi thực hiện chức năng phương tiện lưu thông, tiền vận động theo công thức:", "o": ["T – H – T’", "H – T – H’", "T – H – H’", "H – T – T"], "correct": "H – T – H’"},
+  {"ch": "de_tn41", "q": "Ngày lao động là 8 giờ, tỷ suất giá trị thặng dư m’ = 300%, nhà tư bản kéo dài ngày lao động đến 10 giờ, giá trị sức lao động không đổi. Vậy tỷ suất giá trị thặng dư mới là bao nhiêu?", "o": ["250%", "350%", "400%", "300%"], "correct": "400%"},
+  {"ch": "de_tn41", "q": "Trong các cách diễn đạt dưới đây, cách diễn đạt nào sai?", "o": ["Giá trị hàng hóa = giá trị TLSX + giá trị thặng dư", "Giá trị hàng hoá = giá trị cũ + giá trị mới", "Giá trị hàng hóa = giá trị TLSX + giá trị mới", "Giá trị hàng hóa = giá trị TLSX + giá trị sức lao động + giá trị thặng dư"], "correct": "Giá trị hàng hóa = giá trị TLSX + giá trị thặng dư"},
+  {"ch": "de_tn41", "q": "Xuất khẩu tư bản là đặc điểm của:", "o": ["Sản xuất hàng hóa giản đơn", "Giai đoạn tự do cạnh tranh của CNTB", "Chủ nghĩa tư bản", "Giai đoạn độc quyền của CNTB"], "correct": "Giai đoạn độc quyền của CNTB"},
+  {"ch": "de_tn41", "q": "Sở dĩ hàng hóa có hai thuộc tính là vì:", "o": ["Có hai loại lao động sản xuất hàng hóa: lao động giản đơn và lao động phức tạp", "Do nền sản xuất hàng hóa có hai điều kiện ra đời và phát triển", "Lao động sản xuất hàng hóa có tính hai mặt: lao động cụ thể và lao động trừu tượng", "Do hàng hóa có hai loại là hàng hóa hữu hình và hàng hóa vô hình"], "correct": "Lao động sản xuất hàng hóa có tính hai mặt: lao động cụ thể và lao động trừu tượng"},
+  {"ch": "de_tn41", "q": "Mục đích của cạnh tranh trong nội bộ ngành là để có được:", "o": ["Lợi nhuận bình quân", "Lợi nhuận", "Lợi nhuận siêu ngạch", "Giá trị thặng dư"], "correct": "Lợi nhuận siêu ngạch"},
+  {"ch": "de_tn41", "q": "Cạnh tranh giữa các ngành sẽ hình thành:", "o": ["Tỷ suất giá trị thặng dư và giá trị thị trường", "Tỷ suất lợi nhuận bình quân và giá cả sản xuất", "Tỷ suất lợi nhuận bình quân và lợi nhuận", "Tỷ suất lợi nhuận và chi phí sản xuất"], "correct": "Tỷ suất lợi nhuận bình quân và giá cả sản xuất"},
+  {"ch": "de_tn41", "q": "Chọn ý đúng điền vào chỗ trống: Nền kinh tế thị trường là nền kinh tế [.........] phát triển ở trình độ cao, ở đó mọi quan hệ sản xuất và trao đổi đều được thông qua thị trường, chịu sự tác động, điều tiết của các quy luật thị trường", "o": ["Tự nhiên", "Sản xuất", "Tư bản", "Hàng hóa"], "correct": "Hàng hóa"},
+  {"ch": "de_tn41", "q": "Về nội dung kinh tế, sở hữu là cơ sở, là điều kiện cho hoạt động nào?", "o": ["Sản xuất", "Lưu thông", "Phân phối", "Tiêu dùng"], "correct": "Sản xuất"},
+  {"ch": "de_tn41", "q": "Tư bản lưu động gồm:", "o": ["Nhà xưởng, máy móc, thiết bị", "Nguyên liệu, nhiên liệu và vật liệu", "Sức lao động của công nhân làm thuê", "Nguyên liệu, nhiên liệu, vật liệu và sức lao động của công nhân làm thuê"], "correct": "Nguyên liệu, nhiên liệu, vật liệu và sức lao động của công nhân làm thuê"},
+  {"ch": "de_tn41", "q": "Theo Chủ nghĩa Trọng thương, nguồn gốc của lợi nhuận đến từ lĩnh vực nào?", "o": ["Thương nghiệp, thông qua việc mua bán ngang giá.", "Sản xuất nông nghiệp tạo ra giá trị thặng dư.", "Thương nghiệp, thông qua việc mua rẻ, bán đắt.", "Sản xuất công nghiệp tạo ra giá trị thặng dư."], "correct": "Thương nghiệp, thông qua việc mua rẻ, bán đắt."},
+  {"ch": "de_tn41", "q": "Trong hệ thống lợi ích kinh tế, lợi ích nào đóng vai trò động lực trực tiếp?", "o": ["Lợi ích cá nhân", "Lợi ích quốc gia", "Lợi ích xã hội", "Lợi ích cộng đồng"], "correct": "Lợi ích cá nhân"},
+  {"ch": "de_tn41", "q": "Trong 1 ngày sản xuất được 32 sản phẩm có tổng giá trị là 80 USD. Hỏi giá trị của 1 sản phẩm là bao nhiêu USD, nếu năng suất lao động tăng lên 2 lần?", "o": ["2.5 USD", "2,25USD", "1,25USD", "1,5USD"], "correct": "1,25USD"},
+  {"ch": "de_tn41", "q": "Những nhân tố ảnh hưởng đến tỷ suất lợi nhuận bao gồm:", "o": ["Tỷ suất giá trị thặng dư; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến", "Cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến", "Tỷ suất giá trị thặng dư; cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến", "Tỷ suất giá trị thặng dư; cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm giá trị thặng dư"], "correct": "Tỷ suất giá trị thặng dư; cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến"},
+  {"ch": "de_tn41", "q": "Khi khối lượng tiền giấy phát hành vượt quá khối lượng tiền cần thiết cho lưu thông thì sẽ xảy ra hiện tượng gì?", "o": ["Rút tiền ồ ạt khỏi ngân hàng", "Giảm phát", "Tiền công danh nghĩa giảm", "Lạm phát"], "correct": "Lạm phát"},
+  {"ch": "de_tn41", "q": "Tư bản thương nghiệp có nguồn gốc từ:", "o": ["Tư bản tiền tệ", "Tư bản sản xuất", "Tư bản cho vay", "Tư bản công nghiệp"], "correct": "Tư bản công nghiệp"},
+  {"ch": "de_tn41", "q": "Tương quan giữa tỷ suất giá trị thặng dư và tỷ suất lợi nhuận là:", "o": ["m’=p’", "m’ > p’", "m’ < p’", "Tất cả đều sai"], "correct": "m’ > p’"},
+  {"ch": "de_tn41", "q": "Chọn ý đúng điền vào chỗ trống: Hội nhập kinh tế quốc tế là qúa trình mà một quốc gia thực hiện gắn kết nền kinh tế của mình với nền kinh tế thế giới dựa trên sự chia sẻ [.........] đồng thời tuân thủ các chuẩn mực [.........] chung", "o": ["Lợi ích – quốc tế", "Lợi ích – quốc gia", "Chức năng – quốc tế", "Chức năng – quốc gia"], "correct": "Lợi ích – quốc tế"},
+  {"ch": "de_tn41", "q": "Dựa vào căn cứ nào để chia tư bản thành tư bản bất biến và tư bản khả biến?", "o": ["Tốc độ chu chuyển chung của tư bản", "Phương thức chuyển giá trị của các bộ phận tư bản sang sản phẩm", "Vai trò các bộ phận tư bản trong quá trình sản xuất giá trị thặng dư", "Tính hai mặt của lao động sản xuất hàng hóa"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_tn41", "q": "Mối quan hệ giữa giá trị trao đổi và giá trị của hàng hóa là:", "o": ["Giá trị trao đổi là cơ sở của giá trị", "Giá trị là cơ sở của giá trị trao đổi", "Giá trị trao đổi là giá trị của hàng hóa", "Giá trị là biểu hiện của giá trị trao đổi"], "correct": "Giá trị là cơ sở của giá trị trao đổi"},
+
+  // ===== ĐỀ GIỮA KỲ (14/4/25) =====
+  {"ch": "de_gk25", "q": "Theo Karl Marx, “toàn bộ những năng lực thể chất và tinh thần tồn tại trong cơ thể, trong một con người đang sống, và được người đó đem ra vận dụng mỗi khi sản xuất ra một giá trị sử dụng nào đó” được gọi là:", "o": ["Quá trình lao động", "Thời gian lao động", "Lao động", "Sức lao động"], "correct": "Sức lao động"},
+  {"ch": "de_gk25", "q": "Mục đích của cạnh tranh trong nội bộ ngành là để có được:", "o": ["Lợi nhuận siêu ngạch", "Giá trị thặng dư", "Lợi nhuận bình quân", "Lợi nhuận"], "correct": "Lợi nhuận siêu ngạch"},
+  {"ch": "de_gk25", "q": "Địa tô mà địa chủ thu được do cho thuê ruộng đất đã được đầu tư, thâm canh và làm tăng độ màu mỡ của đất là địa tô nào?", "o": ["Địa tô độc quyền", "Địa tô tuyệt đối", "Địa tô chênh lệch I", "Địa tô chênh lệch II"], "correct": "Địa tô chênh lệch II"},
+  {"ch": "de_gk25", "q": "Tư bản sử dụng và tư bản tiêu dùng thuộc phạm trù tư bản nào?", "o": ["Tư bản cố định", "Tư bản sản xuất", "Tư bản lưu động", "Tư bản khả biến"], "correct": "Tư bản cố định"},
+  {"ch": "de_gk25", "q": "Sở dĩ hàng hóa có hai thuộc tính là vì:", "o": ["Do nền sản xuất hàng hóa có hai điều kiện ra đời và phát triển", "Do hàng hóa có hai loại là hàng hóa hữu hình và hàng hóa vô hình", "Có hai loại lao động sản xuất hàng hóa: lao động giản đơn và lao động phức tạp", "Lao động sản xuất hàng hóa có tính hai mặt: lao động cụ thể và lao động trừu tượng"], "correct": "Lao động sản xuất hàng hóa có tính hai mặt: lao động cụ thể và lao động trừu tượng"},
+  {"ch": "de_gk25", "q": "Yếu tố nào thuộc tư bản lưu động?", "o": ["Các phương tiện vận tải.", "Máy móc", "Nhà xưởng", "Tiền lương"], "correct": "Tiền lương"},
+  {"ch": "de_gk25", "q": "Về nội dung kinh tế, sở hữu là cơ sở, là điều kiện cho hoạt động nào?", "o": ["Phân phối", "Sản xuất", "Lưu thông", "Tiêu dùng"], "correct": "Sản xuất"},
+  {"ch": "de_gk25", "q": "Khi khối lượng tiền giấy phát hành vượt quá khối lượng tiền cần thiết cho lưu thông thì sẽ xảy ra hiện tượng gì?", "o": ["Rút tiền ồ ạt khỏi ngân hàng", "Giảm phát", "Tiền công danh nghĩa giảm", "Lạm phát"], "correct": "Lạm phát"},
+  {"ch": "de_gk25", "q": "Chọn phương án sai:", "o": ["Giá trị hàng hoá = giá trị cũ + giá trị mới", "Giá trị hàng hóa = giá trị TLSX + giá trị mới", "Giá trị hàng hóa = giá trị TLSX + giá trị sức lao động + giá trị thặng dư", "Giá trị hàng hóa = giá trị TLSX + giá trị thặng dư"], "correct": "Giá trị hàng hóa = giá trị TLSX + giá trị thặng dư"},
+  {"ch": "de_gk25", "q": "Những nhân tố ảnh hưởng đến tỷ suất lợi nhuận bao gồm:", "o": ["Tỷ suất giá trị thặng dư; cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến", "Tỷ suất giá trị thặng dư; cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm giá trị thặng dư", "Tỷ suất giá trị thặng dư; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến", "Cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến"], "correct": "Tỷ suất giá trị thặng dư; cấu tạo hữu cơ của tư bản; tốc độ chu chuyển của tư bản; tiết kiệm tư bản bất biến"},
+  {"ch": "de_gk25", "q": "Kinh tế chính trị Mác-Lênin đã kế thừa có phê phán và phát triển trực tiếp những thành tựu của:", "o": ["Chủ nghĩa trọng nông", "Kinh tế chính trị tầm thường", "Chủ nghĩa trọng thương", "Kinh tế chính trị tư sản cổ điển Anh"], "correct": "Kinh tế chính trị tư sản cổ điển Anh"},
+  {"ch": "de_gk25", "q": "Gía cả là biểu hiện bên ngoài bằng tiền của yếu tố nào?", "o": ["Cung – cầu", "Giá trị của hàng hóa", "Giá trị sử dụng", "Giá trị của tiền"], "correct": "Giá trị của hàng hóa"},
+  {"ch": "de_gk25", "q": "Lợi nhuận ngân hàng được xác định dựa trên yếu tố nào?", "o": ["Tỷ suất lợi nhuận bình quân", "Tỷ suất lợi nhuận", "Tỷ suất giá trị thặng dư", "Tỷ suất lợi tức"], "correct": "Tỷ suất lợi nhuận bình quân"},
+  {"ch": "de_gk25", "q": "Mục đích nghiên cứu ở cấp độ cao nhất của kinh tế chính trị Mác - Lênin là gì?", "o": ["Phát hiện ra các quy luật chi phối các quan hệ giữa người với người trong sản xuất và trao đổi", "Phát hiện ra các tiêu chí để phân tích và lựa chọn những chiến lược phát triển kinh tế ở các nước đang phát triển", "Phát hiện ra động cơ hành vi của các cá thể đơn lẻ, như công ty và cá nhân người tiêu dùng", "Phát hiện ra sự thay đổi của các chỉ tiêu kinh tế như GDP, tỉ lệ thất nghiệp, và các chỉ số giá cả để hiểu cách hoạt động của cả nền kinh tế"], "correct": "Phát hiện ra các quy luật chi phối các quan hệ giữa người với người trong sản xuất và trao đổi"},
+  {"ch": "de_gk25", "q": "Bước nhảy vọt về lý luận khoa học kinh tế chính trị của Karl Marx so với David Ricardo là gì?", "o": ["Phát hiện ra nguồn gốc của giá trị là hao phí sức lao động", "Phát hiện ra quy luật kinh tế “Bàn tay vô hình”", "Phát hiện ra hàng hóa có hai thuộc tính", "Phát hiện ra tính hai mặt của lao động sản xuất hàng hóa"], "correct": "Phát hiện ra tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_gk25", "q": "Dựa vào căn cứ nào để chia tư bản thành tư bản bất biến và tư bản khả biến?", "o": ["Tốc độ chu chuyển chung của tư bản", "Tính hai mặt của lao động sản xuất hàng hóa", "Phương thức chuyển giá trị của các bộ phận tư bản sang sản phẩm", "Khả năng thúc đẩy việc tăng năng suất lao động"], "correct": "Tính hai mặt của lao động sản xuất hàng hóa"},
+  {"ch": "de_gk25", "q": "Lợi nhuận có nguồn gốc từ:", "o": ["Lao động quá khứ", "Lao động không được trả công", "Lao động phức tạp", "Lao động cụ thể"], "correct": "Lao động không được trả công"},
+  {"ch": "de_gk25", "q": "Điểm giống nhau khi tăng năng suất lao động và tăng cường độ lao động là:", "o": ["Đều làm cho chất lượng sản phẩm tăng lên trong cùng một thời gian lao động.", "Đều làm cho số lượng sản phẩm tăng lên trong cùng một thời gian lao động.", "Đều làm cho số lượng sản phẩm giảm đi trong cùng một thời gian lao động.", "Đều làm cho giá cả sản phẩm tăng lên trong cùng một đơn vị thời gian"], "correct": "Đều làm cho số lượng sản phẩm tăng lên trong cùng một thời gian lao động."},
+  {"ch": "de_gk25", "q": "Công thức tính chi phí sản xuất ra hàng hóa dưới góc độ hao phí lao động xã hội là:", "o": ["c + v + m", "k + p", "c + v", "v + m"], "correct": "c + v + m"},
+  {"ch": "de_gk25", "q": "Chi phí sản xuất tư bản chủ nghĩa của hàng hóa được xác định bằng công thức:", "o": ["c + m", "c + v + m", "v + m", "c + v"], "correct": "c + v"},
+  {"ch": "de_gk25", "q": "Nguyên nhân hình thành giá trị thặng dư siêu ngạch?", "o": ["Chi phí thực tế cao hơn chi phí sản xuất TBCN", "Lợi nhuận và giá trị thặng dư chênh lệch nhau", "Năng suất lao động cá biệt lớn hơn năng suất lao động xã hội", "Sự tăng lên của cấu tạo hữu cơ"], "correct": "Năng suất lao động cá biệt lớn hơn năng suất lao động xã hội"},
+  {"ch": "de_gk25", "q": "Chọn ý đúng:", "o": ["Hao mòn vô hình là hao mòn do ảnh hưởng của tự nhiên làm giảm giá trị tư bản cố định ngay khi giá trị sử dụng của nó vẫn còn nguyên vẹn", "Tư bản lưu động khi tham gia vào quá trình sản xuất sẽ chuyển một phần giá trị sang sản phẩm", "Hao mòn hữu hình là hao mòn do sự phá hủy của tự nhiên gây ra làm cho tư bản cố định mất giá trị cùng với việc mất giá trị sử dụng", "Tư bản cố định được sử dụng trong toàn bộ quá trình sản xuất, giá trị của nó chuyển hết một lần vào sản phẩm"], "correct": "Hao mòn hữu hình là hao mòn do sự phá hủy của tự nhiên gây ra làm cho tư bản cố định mất giá trị cùng với việc mất giá trị sử dụng"},
+  {"ch": "de_gk25", "q": "Các vụ án tham nhũng xảy ra ở Công ty Việt Á, AIC, Tập đoàn FLC, Tân Hoàng Minh, Vạn Thịnh Phát là ví dụ về điều gì?", "o": ["Tình trạng tham nhũng và tiêu cực trong khu vực nhà nước", "Hiệu quả của phòng, chống tham nhũng", "Tình trạng tham nhũng chỉ xảy ra ở các doanh nghiệp nhà nước", "Sự đấu tranh phòng, chống tham nhũng ở khu vực ngoài nhà nước"], "correct": "Hiệu quả của phòng, chống tham nhũng"},
+  {"ch": "de_gk25", "q": "Chọn ý sai về tập trung tư bản:", "o": ["Là kết quả trực tiếp của tích lũy tư bản", "Phản ánh quan hệ trực tiếp giữa các nhà tư bản với nhau", "Là sự hợp nhất nhiều tư bản cá biệt nhỏ thành một tư bản cá biệt lớn", "Không làm cho tư bản xã hội tăng"], "correct": "Là kết quả trực tiếp của tích lũy tư bản"},
+  {"ch": "de_gk25", "q": "Các thành viên trong những tổ chức độc quyền cũng có thể cạnh tranh nhau nhằm mục đích nào?", "o": ["Tăng tỷ lệ cổ phần khống chế", "Điều hành tổ chức độc quyền", "Loại bỏ các thành viên yếu thế", "Phá sản các thành viên khác"], "correct": "Tăng tỷ lệ cổ phần khống chế"},
+  {"ch": "de_gk25", "q": "Cạnh tranh giữa các ngành sẽ hình thành:", "o": ["Tỷ suất giá trị thặng dư và giá trị thị trường", "Tỷ suất lợi nhuận bình quân và giá cả sản xuất", "Tỷ suất lợi nhuận bình quân và lợi nhuận", "Tỷ suất lợi nhuận và chi phí sản xuất"], "correct": "Tỷ suất lợi nhuận bình quân và giá cả sản xuất"},
+  {"ch": "de_gk25", "q": "Chọn ý đúng điền vào chỗ trống: Nền kinh tế thị trường là nền kinh tế [.........] phát triển ở trình độ cao, ở đó mọi quan hệ sản xuất và trao đổi đều được thông qua thị trường, chịu sự tác động, điều tiết của các quy luật thị trường", "o": ["Tự nhiên", "Hàng hóa", "Sản xuất", "Tư bản"], "correct": "Hàng hóa"},
+  {"ch": "de_gk25", "q": "Sự phát triển đa dạng về nhu cầu của chủ thể nào là động lực quan trọng, ảnh hưởng trực tiếp đối với sản xuất?", "o": ["Người tiêu dùng", "Người sản xuất", "Thương nhân, trung gian môi giới", "Nhà nước"], "correct": "Người tiêu dùng"},
+  {"ch": "de_gk25", "q": "Điều kiện quyết định để tiền tệ biến thành tư bản là:", "o": ["Dùng tiền đầu tư vào sản xuất kinh doanh", "Dùng tiền để buôn bán mua rẻ, bán đắt", "Sức lao động trở thành hàng hoá", "Lượng tiền tệ đủ lớn"], "correct": "Sức lao động trở thành hàng hoá"},
+  {"ch": "de_gk25", "q": "Chọn ý sai:", "o": ["Giá trị mới của sản phẩm = v + m", "Giá trị của sức lao động = v", "Giá trị của sản phẩm mới = v + m", "Giá trị của TLSX = c"], "correct": "Giá trị của sản phẩm mới = v + m"},
+  {"ch": "de_gk25", "q": "Ngày lao động là 8 giờ, tỷ suất giá trị thặng dư m’ = 300%, nhà tư bản kéo dài ngày lao động đến 10 giờ, giá trị sức lao động không đổi. Vậy tỷ suất giá trị thặng dư mới là bao nhiêu?", "o": ["400%", "350%", "300%", "250%"], "correct": "400%"},
+  {"ch": "de_gk25", "q": "Nguồn gốc của tích tụ tư bản là:", "o": ["Sản phẩm thặng dư.", "Giá trị thặng dư.", "Các tư bản đã hình thành trong xã hội.", "Vốn tự có của nhà tư bản."], "correct": "Giá trị thặng dư."},
+  {"ch": "de_gk25", "q": "Công cụ chủ yếu mà nhà nước sử dụng để điều tiết nền kinh tế là gì?", "o": ["Tập đoàn độc quyền", "Công ty tư nhân", "Ngân sách", "Hệ thống tiền tệ"], "correct": "Ngân sách"},
+  {"ch": "de_gk25", "q": "Trong 8 giờ sản xuất được 16 sản phẩm có tổng giá trị là 80 USD. Hỏi giá trị tổng sản phẩm làm ra trong ngày và giá trị của 1 sản phẩm là bao nhiêu USD, nếu năng suất lao động tăng lên 2 lần?", "o": ["Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 5 USD", "Tổng giá trị sản phẩm là 160 USD và giá trị 1 sản phẩm là 2.5 USD", "Tổng giá trị sản phẩm là 160 USD và giá trị 1 sản phẩm là 5 USD", "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 2.5 USD"], "correct": "Tổng giá trị sản phẩm là 80 USD và giá trị 1 sản phẩm là 2.5 USD"},
+  {"ch": "de_gk25", "q": "Sự ra đời của tư bản tài chính là kết quả của:", "o": ["Quá trình hợp nhất độc quyền ngân hàng với độc quyền công nghiệp", "Sự phát triển độc quyền công nghiệp", "Sự phát triển thị trường tài chính", "Sự phát triển độc quyền ngân hàng"], "correct": "Quá trình hợp nhất độc quyền ngân hàng với độc quyền công nghiệp"},
+  {"ch": "de_gk25", "q": "Tư bản thương nghiệp có nguồn gốc từ:", "o": ["Tư bản cho vay", "Tư bản công nghiệp", "Tư bản tiền tệ", "Tư bản sản xuất"], "correct": "Tư bản công nghiệp"},
+  {"ch": "de_gk25", "q": "Trong quá trình CNH, HĐH ở Việt Nam, mục tiêu chính của việc phát triển kinh tế tri thức là gì?", "o": ["Tạo ra sự giàu có cho tầng lớp thượng lưu", "Xây dựng cơ sở hạ tầng vững mạnh", "Phát triển công nghiệp truyền thống", "Nâng cao năng suất lao động và sự đổi mới kỹ thuật"], "correct": "Nâng cao năng suất lao động và sự đổi mới kỹ thuật"},
+  {"ch": "de_gk25", "q": "Trong hệ thống lợi ích kinh tế, lợi ích nào đóng vai trò cơ sở, nền tảng?", "o": ["Lợi ích tập thể", "Lợi ích cá nhân", "Lợi ích xã hội", "Lợi ích cộng đồng"], "correct": "Lợi ích cá nhân"},
+  {"ch": "de_gk25", "q": "Yêu cầu của quy luật giá trị đòi hỏi việc sản xuất và trao đổi hàng hóa được tiến hành dựa trên cơ sở:", "o": ["Hao phí thời gian lao động của người sản xuất hàng hóa", "Hao phí thời gian lao động xã hội cần thiết", "Hao phí thời gian lao động cá biệt của người sản xuất hàng hóa", "Hao phí thời gian lao động cần thiết"], "correct": "Hao phí thời gian lao động xã hội cần thiết"},
+  {"ch": "de_gk25", "q": "Lượng giá trị của đơn vị hàng hoá thay đổi:", "o": ["Tỷ lệ thuận với năng suất lao động", "Tỷ lệ nghịch với năng suất lao động, không phụ thuộc vào cường độ lao động", "Tỷ lệ nghịch với cường độ lao động", "Tỷ lệ nghịch với cường độ lao động, không phụ thuộc vào năng suất lao động"], "correct": "Tỷ lệ nghịch với năng suất lao động, không phụ thuộc vào cường độ lao động"},
+
+  // ===== ĐỀ CUỐI KỲ HK251 (16/12/2025) - MÃ 1012 =====
+  {"ch": "de_ck25", "q": "Giá cả thị trường thường xuyên dao động quanh loại giá nào sau đây?", "o": ["Giá trần", "Giá bán lẻ", "Giá trị", "Giá sàn"], "correct": "Giá trị"},
+  {"ch": "de_ck25", "q": "Điểm nào dưới đây là giống nhau khi tăng năng suất lao động và tăng cường độ lao động?", "o": ["Giá trị sản phẩm tăng lên trong cùng một đơn vị hàng hóa", "Số lượng sản phẩm tăng lên trong cùng một đơn vị thời gian", "Chất lượng sản phẩm tăng lên trong cùng một đơn vị hàng hóa", "Giá cả sản phẩm tăng lên trong cùng một đơn vị thời gian"], "correct": "Số lượng sản phẩm tăng lên trong cùng một đơn vị thời gian"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp đầu tư 120.000 USD/tháng, cấu tạo hữu cơ của tư bản là 3/1, tổng giá trị mới do công nhân tạo ra là 42.000 USD. Hãy tính tổng giá trị thặng dư.", "o": ["30.000 USD", "12.000 USD", "42.000 USD", "120.000 USD"], "correct": "12.000 USD"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp tư bản đầu tư 100.000 USD để sản xuất 5.000 hàng hóa, cấu tạo hữu cơ của tư bản là 3/1, tổng giá trị mới do người lao động tạo ra là 45.000 USD. Hãy tính giá trị thặng dư (trên 1 đơn vị hàng hóa).", "o": ["15 USD", "9 USD", "4 USD", "5 USD"], "correct": "4 USD"},
+  {"ch": "de_ck25", "q": "Lợi ích của các chủ thể trong nền kinh tế thị trường có tính chất:", "o": ["Vừa thống nhất, vừa mâu thuẫn", "Thống nhất, không mâu thuẫn", "Vừa cạnh tranh, vừa mâu thuẫn", "Vừa thống nhất, vừa cạnh tranh"], "correct": "Vừa thống nhất, vừa mâu thuẫn"},
+  {"ch": "de_ck25", "q": "Mục tiêu cơ bản của công nghiệp hóa, hiện đại hóa ở Việt Nam là gì?", "o": ["Xây dựng cơ sở vật chất - kỹ thuật cho chủ nghĩa xã hội", "Tăng trưởng kinh tế nhanh trong ngắn hạn", "Mở rộng quan hệ kinh tế đối ngoại", "Đẩy mạnh tiêu dùng trong nước"], "correct": "Xây dựng cơ sở vật chất - kỹ thuật cho chủ nghĩa xã hội"},
+  {"ch": "de_ck25", "q": "Trong thương mại điện tử, các sàn giao dịch liên tục cạnh tranh bằng mã giảm giá, miễn phí vận chuyển. Đây là minh chứng cho:", "o": ["Quy luật cung-cầu làm cho cầu hàng hóa giảm nên doanh nghiệp phải khuyến mãi.", "Quy luật giá trị khiến giá trị trao đổi thấp hơn giá trị sử dụng của hàng hóa.", "Quy luật cạnh tranh làm các doanh nghiệp buộc phải giảm lợi nhuận để mở rộng thị phần.", "Quy luật lưu thông tiền tệ quyết định rằng giá cả giảm do lượng tiền phát hành ít hơn."], "correct": "Quy luật cạnh tranh làm các doanh nghiệp buộc phải giảm lợi nhuận để mở rộng thị phần."},
+  {"ch": "de_ck25", "q": "Giá trị sử dụng của hàng hóa sức lao động, khi sử dụng sẽ tạo ra giá trị mới như thế nào?", "o": ["Nhỏ hơn giá trị hàng hóa khác", "Lớn hơn giá trị hàng hóa khác", "Bằng giá trị bản thân nó", "Lớn hơn giá trị bản thân nó"], "correct": "Lớn hơn giá trị bản thân nó"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp tư bản đầu tư 450.000 USD/tháng, sử dụng 150 công nhân với mức lương là 1.000 USD/công nhân/tháng, tổng giá trị mới do người lao động tạo ra 250.000 USD/tháng. Hãy tính tổng tư bản bất biến.", "o": ["450.000 USD", "200.000 USD", "250.000 USD", "300.000 USD"], "correct": "300.000 USD"},
+  {"ch": "de_ck25", "q": "Quy luật giá trị vận động thông qua yếu tố nào dưới đây?", "o": ["Giá cả thị trường", "Giá trị trao đổi", "Giá trị sử dụng", "Giá trị thị trường"], "correct": "Giá cả thị trường"},
+  {"ch": "de_ck25", "q": "Đặc điểm cơ bản nhất thể hiện bản chất của chủ nghĩa tư bản độc quyền nhà nước là gì?", "o": ["Độc quyền tư nhân chiếm ưu thế trong nền kinh tế", "Sự xuất hiện của nhà nước tư sản và sở hữu của nhà nước", "Mối quan hệ nhân sự giữa bộ máy nhà nước và các tổ chức độc quyền", "Sự phân chia quyền lực kinh tế giữa các tổ chức độc quyền"], "correct": "Mối quan hệ nhân sự giữa bộ máy nhà nước và các tổ chức độc quyền"},
+  {"ch": "de_ck25", "q": "Cấu thành lượng giá trị một đơn vị hàng hóa (w) được tính bằng công thức nào dưới đây?", "o": ["c + v + p", "c + v + m", "k + v + m", "c + p + m"], "correct": "c + v + m"},
+  {"ch": "de_ck25", "q": "Yếu tố nào sau đây là nguồn gốc của giá trị thặng dư tương đối?", "o": ["Cường độ lao động", "Thời gian lao động", "Năng suất lao động", "Khoa học công nghệ"], "correct": "Năng suất lao động"},
+  {"ch": "de_ck25", "q": "Kinh tế thị trường là sản phẩm của:", "o": ["Chủ nghĩa xã hội", "Chủ nghĩa tư bản", "Văn minh nhân loại", "Chủ nghĩa cộng sản"], "correct": "Văn minh nhân loại"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp tư bản đầu tư 450.000 USD/tháng, sử dụng 150 công nhân với mức lương là 1.000 USD/công nhân/tháng, tổng giá trị mới do người lao động tạo ra 250.000 USD/tháng. Hãy tính tổng giá trị hàng hóa.", "o": ["550.000 USD", "850.000 USD", "900.000 USD", "600.000 USD"], "correct": "550.000 USD"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp có cơ cấu giá trị của hàng hóa là 120c + 60v + 40m và công suất công nghệ là 2.500 hàng hóa/tháng, xí nghiệp sử dụng 150 công nhân. Hãy tính giá trị mới do một công nhân tạo trong một năm.", "o": ["32.000 USD", "48.000 USD", "36.000 USD", "20.000 USD"], "correct": "20.000 USD"},
+  {"ch": "de_ck25", "q": "Trong điều kiện các yếu tố khác không đổi, khi lượng cung tăng thì giá cả hàng hóa có xu hướng như thế nào?", "o": ["Không đổi", "Tăng", "Tăng rồi giảm", "Giảm"], "correct": "Giảm"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp tư bản đầu tư 100.000 USD để sản xuất 5.000 hàng hóa, cấu tạo hữu cơ của tư bản là 3/1, tổng giá trị mới do người lao động tạo ra là 45.000 USD. Hãy tính giá trị một đơn vị hàng hóa.", "o": ["38 USD", "24 USD", "28 USD", "32 USD"], "correct": "24 USD"},
+  {"ch": "de_ck25", "q": "Tăng năng suất lao động sẽ làm cho giá trị một đơn vị hàng hóa thay đổi như thế nào?", "o": ["Tăng", "Không đổi", "Thay đổi", "Giảm"], "correct": "Giảm"},
+  {"ch": "de_ck25", "q": "Giá trị cá biệt của hàng hoá do hao phí sức lao động của đối tượng nào dưới đây quyết định?", "o": ["Người sản xuất riêng lẻ", "Lao động trung bình", "Người sản xuất nhiều hàng hóa", "Ngành nghề khác nhau"], "correct": "Người sản xuất riêng lẻ"},
+  {"ch": "de_ck25", "q": "Tăng cường độ lao động không làm thay đổi yếu tố nào dưới đây?", "o": ["Lượng giá trị của một đơn vị hàng hóa", "Giá trị trao đổi của một đơn vị hàng hóa", "Lượng giá trị của các hàng hóa", "Giá cả của một đơn vị hàng hóa"], "correct": "Lượng giá trị của một đơn vị hàng hóa"},
+  {"ch": "de_ck25", "q": "Quy luật giá trị đòi hỏi sản xuất và trao đổi hàng hóa phải dựa trên cơ sở hao phí sức lao động nào dưới đây?", "o": ["Cá biệt cần thiết", "Xã hội cần thiết", "Phức tạp cần thiết", "Giản đơn cần thiết"], "correct": "Xã hội cần thiết"},
+  {"ch": "de_ck25", "q": "Ngoài các chức năng là phương tiện lưu thông, phương tiện thanh toán, phương tiện cất trữ và tiền tệ thế giới thì tiền còn có chức năng nào dưới đây?", "o": ["Thước đo giá trị sử dụng", "Phương tiện mua bán", "Thước đo giá trị", "Phương tiện trao đổi"], "correct": "Thước đo giá trị"},
+  {"ch": "de_ck25", "q": "Cơ cấu giá trị của hàng hóa là 30c + 10v + 4m. Hãy tính tỷ suất giá trị thặng dư.", "o": ["40,0%", "22,7%", "33,3%", "13,3%"], "correct": "40,0%"},
+  {"ch": "de_ck25", "q": "Ngoài giá trị, giá cả thị trường còn phụ thuộc vào yếu tố nào dưới đây?", "o": ["Cung cầu, hao phí lao động, sức mua của đồng tiền", "Lượng tiền cần thiết, giá trị sử dụng, cung cầu hàng hóa", "Cạnh tranh, cung cầu, sức mua của đồng tiền", "Cung cầu, sức mua của đồng tiền, giá trị sử dụng"], "correct": "Cạnh tranh, cung cầu, sức mua của đồng tiền"},
+  {"ch": "de_ck25", "q": "Ngoài tác dụng kích thích cải tiến kỹ thuật; làm phân hóa những người sản xuất hàng hóa thì quy luật giá trị còn có tác dụng nào sau đây?", "o": ["Điều tiết sản xuất và tiêu dùng hàng hóa", "Điều tiết trao đổi và lưu thông hàng hóa", "Điều tiết giá cả và giá trị hàng hóa", "Điều tiết sản xuất và lưu thông hàng hóa"], "correct": "Điều tiết sản xuất và lưu thông hàng hóa"},
+  {"ch": "de_ck25", "q": "Trong công nghiệp điện tử, cùng sản xuất một sản phẩm chip, Việt Nam cần nhiều lao động hơn Nhật Bản. Điều này phản ánh nhân tố nào quyết định giá trị hàng hóa?", "o": ["Giá trị chip phụ thuộc vào nhu cầu thị trường", "Chi phí nguyên vật liệu ở Việt Nam cao hơn Nhật Bản", "Năng suất lao động xã hội ở Nhật Bản cao hơn Việt Nam", "Giá trị chip ở các nước khác nhau thì không giống nhau"], "correct": "Năng suất lao động xã hội ở Nhật Bản cao hơn Việt Nam"},
+  {"ch": "de_ck25", "q": "Bản chất của chủ nghĩa tư bản độc quyền nhà nước là sự dung hợp quyền lực giữa những đối tượng nào sau đây?", "o": ["Các tổ chức độc quyền với nhau", "Giai cấp công nhân và nhà nước tư sản", "Tổ chức độc quyền và giai cấp công nhân", "Các tổ chức độc quyền và nhà nước tư sản"], "correct": "Các tổ chức độc quyền và nhà nước tư sản"},
+  {"ch": "de_ck25", "q": "Thành phần kinh tế nào giữ vai trò chủ đạo trong nền kinh tế thị trường định hướng chủ nghĩa xã hội ở Việt Nam hiện nay?", "o": ["Kinh tế nhà nước", "Kinh tế tập thể", "Kinh tế tư nhân", "Kinh tế có vốn đầu tư nước ngoài"], "correct": "Kinh tế nhà nước"},
+  {"ch": "de_ck25", "q": "Khi một doanh nghiệp sản xuất ra sản phẩm có giá trị cá biệt thấp hơn giá trị xã hội thì:", "o": ["Giá trị sản phẩm của doanh nghiệp sẽ không được xã hội thừa nhận nên khó tiêu thụ hàng hóa.", "Doanh nghiệp sẽ vẫn thu được lợi nhuận nếu hàng hóa đó có giá cả ngang bằng với giá trị.", "Doanh nghiệp chỉ có thể bán sản phẩm bằng giá trị cá biệt chứ không theo giá trị xã hội.", "Doanh nghiệp phải phụ thuộc vào sự điều tiết giá của Nhà nước để đảm bảo lợi nhuận."], "correct": "Doanh nghiệp sẽ vẫn thu được lợi nhuận nếu hàng hóa đó có giá cả ngang bằng với giá trị."},
+  {"ch": "de_ck25", "q": "Một xí nghiệp tư bản đầu tư 450.000 USD/tháng, sử dụng 150 công nhân với mức lương là 1.000 USD/công nhân/tháng, tổng giá trị mới do người lao động tạo ra 250.000 USD/tháng. Giả sử các yếu tố khác không đổi. Hãy tính tổng khối lượng giá trị thặng dư trong một năm của xí nghiệp.", "o": ["1.200.000 USD", "1.350.000 USD", "3.150.000 USD", "3.000.000 USD"], "correct": "1.200.000 USD"},
+  {"ch": "de_ck25", "q": "Một xí nghiệp đầu tư 120.000 USD/tháng để sản xuất 3.000 hàng hóa/tháng, cấu tạo hữu cơ của tư bản là 3/1, tổng giá trị mới do công nhân tạo ra là 42.000 USD. Hãy tính tư bản bất biến (trên 1 đơn vị hàng hóa).", "o": ["10 USD", "30 USD", "14 USD", "40 USD"], "correct": "30 USD"},
+  {"ch": "de_ck25", "q": "Cạnh tranh kinh tế là sự đấu tranh giữa các chủ thể nào và với mục đích gì?", "o": ["Sản xuất, nhằm giành lợi nhuận tối đa", "Kinh tế, nhằm giành lợi ích tối đa", "Sản xuất, nhằm giành thị phần tối đa", "Kinh tế, nhằm giành chi phí tối đa"], "correct": "Kinh tế, nhằm giành lợi ích tối đa"},
+  {"ch": "de_ck25", "q": "Loại lao động nào sau đây là nguồn gốc của giá trị thặng dư trong nền kinh tế?", "o": ["Phức tạp", "Giản đơn", "Cụ thể", "Trừu tượng"], "correct": "Trừu tượng"},
+  {"ch": "de_ck25", "q": "Theo quan điểm của Mác, lợi nhuận do _______ tạo ra. Điền cụm từ thích hợp vào chỗ trống để làm rõ nguồn gốc của lợi nhuận.", "o": ["lao động", "lưu thông", "sức lao động", "sản xuất"], "correct": "sức lao động"},
+  {"ch": "de_ck25", "q": "Một trong những điều kiện quan trọng để thực hiện thành công công nghiệp hóa, hiện đại hóa ở Việt Nam là:", "o": ["Phát triển nguồn nhân lực chất lượng cao", "Tăng cường nhập khẩu hàng tiêu dùng", "Tăng cường đầu tư cho giáo dục - đào tạo", "Tập trung phát triển nông nghiệp hàng hóa"], "correct": "Phát triển nguồn nhân lực chất lượng cao"},
+  {"ch": "de_ck25", "q": "Mục đích của nhà sản xuất trong nền kinh tế hàng hóa là gì?", "o": ["Giá trị sử dụng", "Giá trị", "Công dụng", "Chất lượng sản phẩm"], "correct": "Giá trị"},
+  {"ch": "de_ck25", "q": "Tiền tệ ra đời là do quá trình phát triển lâu dài của những yếu tố nào dưới đây?", "o": ["Sản xuất và trao đổi hàng hóa", "Lưu thông và phân phối hàng hóa", "Sản xuất và tiêu thụ hàng hóa", "Phân phối và tiêu thụ hàng hóa"], "correct": "Sản xuất và trao đổi hàng hóa"},
+  {"ch": "de_ck25", "q": "So sánh lợi nhuận và giá trị thặng dư:", "o": ["Lợi nhuận và giá trị thặng dư bằng nhau", "Lợi nhuận bé hơn giá trị thặng dư", "Lợi nhuận lớn hơn giá trị thặng dư", "Không thống nhất về lượng"], "correct": "Không thống nhất về lượng"},
+  {"ch": "de_ck25", "q": "Trong hoạt động sản xuất kinh doanh, để thu lợi nhuận cao thì các chủ thể phải:", "o": ["Nâng cao giá trị cá biệt của hàng hóa bằng với giá cả thị trường", "Làm cho giá trị cá biệt của hàng hóa bằng với giá trị xã hội", "Làm cho giá trị cá biệt của hàng hóa bằng với giá trị thị trường", "Hạ thấp giá trị cá biệt của hàng hóa so với giá trị xã hội"], "correct": "Hạ thấp giá trị cá biệt của hàng hóa so với giá trị xã hội"}
+];
+
+// Trộn đáp án ngẫu nhiên
+let questions = rawData.map((item, idx) => {
+  let optionsWithStatus = item.o.map(opt => ({
+    text: opt,
+    isCorrect: opt === item.correct
+  }));
+  optionsWithStatus.sort(() => Math.random() - 0.5);
+  return {
+    id: idx,
+    ch: item.ch,
+    q: item.q,
+    o: optionsWithStatus.map(x => x.text),
+    a: optionsWithStatus.findIndex(x => x.isCorrect)
+  };
+});
+
+let state = {
+  mode: 'quiz',
+  chapter: '0',
+  currentIdx: 0,
+  filtered: [],
+  answers: {},
+  correct: 0,
+  wrong: 0,
+  answered: new Set(),
+  wrongSet: new Set(),
+  testAnswers: [],
+  testFinished: false
+};
+
+// ️ Ghi chú được lưu riêng, không bị xóa khi Reset
+let notes = {};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('marxquiz_state_v2');
+    if (saved) {
+      const d = JSON.parse(saved);
+      state.answers = d.answers || {};
+      state.correct = d.correct || 0;
+      state.wrong = d.wrong || 0;
+      state.answered = new Set(d.answered || []);
+      state.wrongSet = new Set(d.wrongSet || []);
+    }
+    // Load ghi chú từ key riêng
+    const savedNotes = localStorage.getItem('marxquiz_notes_v1');
+    if (savedNotes) {
+      notes = JSON.parse(savedNotes);
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem('marxquiz_state_v2', JSON.stringify({
+    answers: state.answers,
+    correct: state.correct,
+    wrong: state.wrong,
+    answered: [...state.answered],
+    wrongSet: [...state.wrongSet]
+  }));
+}
+
+function saveNotes() {
+  localStorage.setItem('marxquiz_notes_v1', JSON.stringify(notes));
+}
+
+function resetProgress() {
+  if (confirm('Bạn có chắc muốn xóa TIẾN ĐỘ HỌC (số câu đúng/sai)?\n\n⚠️ GHI CHÚ sẽ được GIỮ NGUYÊN.')) {
+    localStorage.removeItem('marxquiz_state_v2');
+    state.answers = {};
+    state.correct = 0;
+    state.wrong = 0;
+    state.answered = new Set();
+    state.wrongSet = new Set();
+    render();
+  }
+}
+
+// ===== MODAL NOTE =====
+let currentNoteId = null;
+
+function openNoteModal(qId) {
+  currentNoteId = qId;
+  const q = questions.find(x => x.id === qId);
+  document.getElementById('modalQuestion').textContent = q.q;
+  document.getElementById('noteTextarea').value = notes[qId] || '';
+  document.getElementById('btnDeleteNote').style.display = notes[qId] ? 'inline-flex' : 'none';
+  document.getElementById('noteModal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('noteTextarea').focus(), 100);
+}
+
+function closeNoteModal() {
+  document.getElementById('noteModal').classList.add('hidden');
+  currentNoteId = null;
+}
+
+function saveCurrentNote() {
+  if (currentNoteId === null) return;
+  const text = document.getElementById('noteTextarea').value.trim();
+  if (text) {
+    notes[currentNoteId] = text;
+  } else {
+    delete notes[currentNoteId];
+  }
+  saveNotes();
+  closeNoteModal();
+  render();
+}
+
+function deleteCurrentNote() {
+  if (currentNoteId === null) return;
+  if (confirm('Bạn có chắc muốn xóa ghi chú này?')) {
+    delete notes[currentNoteId];
+    saveNotes();
+    closeNoteModal();
+    render();
+  }
+}
+
+// Đóng modal khi click ra ngoài
+document.getElementById('noteModal').addEventListener('click', (e) => {
+  if (e.target.id === 'noteModal') closeNoteModal();
+});
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  state.currentIdx = 0;
+  state.testAnswers = [];
+  state.testFinished = false;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  filterQuestions();
+  render();
+}
+
+function setChapter(ch) {
+  state.chapter = String(ch);
+  state.currentIdx = 0;
+  state.testAnswers = [];
+  state.testFinished = false;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.ch === String(ch)));
+  filterQuestions();
+  render();
+}
+
+function filterQuestions() {
+  let list = questions;
+  if (state.chapter !== '0') list = list.filter(q => String(q.ch) === state.chapter);
+  if (state.mode === 'wrong') list = list.filter(q => state.wrongSet.has(q.id));
+  if (state.mode === 'test') {
+    list = [...list].sort(() => Math.random() - 0.5);
+  }
+  state.filtered = list;
+}
+
+const EXAM_LABELS = {
+  de_ktct: 'Đề thi KTCT',
+  de_2301: 'Mã đề 2.301',
+  de_2302: 'Mã đề 2.302',
+  de_tn41: 'Đề TN-4.1',
+  de_gk25: 'Đề Giữa kỳ (14/4/25)',
+  de_ck25: 'Đề Cuối kỳ (16/12/25) - Mã 1012'
+};
+
+function getChapterLabel(ch) {
+  return EXAM_LABELS[ch] || `Chương ${ch}`;
+}
+
+function renderChapterChips() {
+  const container = document.getElementById('chapterChips');
+  const examContainer = document.getElementById('examChips');
+  const counts = {};
+  questions.forEach(q => counts[q.ch] = (counts[q.ch] || 0) + 1);
+  let html = `<div class="chip ${state.chapter === '0' ? 'active' : ''}" data-ch="0" onclick="setChapter('0')">Tất cả (${questions.length})</div>`;
+  for (let i = 1; i <= 6; i++) {
+    if (counts[i]) {
+      html += `<div class="chip ${state.chapter === String(i) ? 'active' : ''}" data-ch="${i}" onclick="setChapter('${i}')">Chương ${i} (${counts[i]})</div>`;
+    }
+  }
+  container.innerHTML = html;
+
+  let examHtml = '';
+  for (const [key, label] of Object.entries(EXAM_LABELS)) {
+    if (counts[key]) {
+      examHtml += `<div class="chip ${state.chapter === key ? 'active' : ''}" data-ch="${key}" onclick="setChapter('${key}')">${label} (${counts[key]})</div>`;
+    }
+  }
+  examContainer.innerHTML = examHtml;
+}
+
+function updateStats() {
+  document.getElementById('totalQ').textContent = state.filtered.length;
+  document.getElementById('correctCount').textContent = state.correct;
+  const total = state.correct + state.wrong;
+  const acc = total > 0 ? Math.round(state.correct / total * 100) : 0;
+  document.getElementById('accuracy').textContent = acc + '%';
+  // Đếm số câu có ghi chú trong bộ câu hỏi hiện tại
+  const noteCount = state.filtered.filter(q => notes[q.id]).length;
+  document.getElementById('noteCount').textContent = noteCount;
+}
+
+function render() {
+  renderChapterChips();
+  updateStats();
+  const area = document.getElementById('quizArea');
+  
+  if (state.filtered.length === 0) {
+    area.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--text-light)">
+      <div style="font-size:4rem;margin-bottom:20px">📭</div>
+      <h3>Không có câu hỏi nào</h3>
+      <p>${state.mode === 'wrong' ? 'Tuyệt vời! Bạn chưa có câu sai nào. Hãy tiếp tục phát huy!' : 'Vui lòng chọn chương khác.'}</p>
+    </div>`;
+    return;
+  }
+  
+  if (state.mode === 'quiz' || state.mode === 'wrong') renderQuiz();
+  else if (state.mode === 'flashcard') renderFlashcard();
+  else if (state.mode === 'test') renderTest();
+}
+
+function renderQuiz() {
+  const q = state.filtered[state.currentIdx];
+  const letters = ['A','B','C','D'];
+  const answered = state.answers[q.id] !== undefined;
+  const hasNote = notes[q.id];
+  
+  let optionsHtml = q.o.map((opt, i) => {
+    let cls = 'option';
+    if (answered) {
+      if (i === q.a) cls += ' correct';
+      else if (i === state.answers[q.id] && i !== q.a) cls += ' incorrect';
+    }
+    return `<div class="${cls}" onclick="selectAnswer(${q.id}, ${i})">
+      <div class="option-letter">${letters[i]}</div>
+      <div>${opt}</div>
+    </div>`;
+  }).join('');
+  
+  const progress = ((state.currentIdx + 1) / state.filtered.length) * 100;
+  
+  document.getElementById('quizArea').innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div class="question-header">
+      <div class="question-title">
+        <span>${getChapterLabel(q.ch)} • Câu ${state.currentIdx + 1}/${state.filtered.length}</span>
+        ${hasNote ? `<span class="note-indicator" onclick="openNoteModal(${q.id})" title="Xem ghi chú"></span>` : ''}
+      </div>
+      <span class="shuffle-badge"> Đáp án đã được trộn ngẫu nhiên</span>
+    </div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHtml}</div>
+    ${answered ? `<div class="explanation">✅ Đáp án đúng: <strong>${letters[q.a]}. ${q.o[q.a]}</strong></div>` : ''}
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevQ()" ${state.currentIdx === 0 ? 'disabled' : ''}>← Trước</button>
+      <button class="btn btn-info" onclick="openNoteModal(${q.id})">📝 ${hasNote ? 'Xem/Sửa ghi chú' : 'Thêm ghi chú'}</button>
+      <button class="btn btn-primary" onclick="nextQ()" ${state.currentIdx === state.filtered.length - 1 ? 'disabled' : ''}>Tiếp →</button>
+    </div>
+  `;
+}
+
+function renderFlashcard() {
+  const q = state.filtered[state.currentIdx];
+  const letters = ['A','B','C','D'];
+  const hasNote = notes[q.id];
+  const progress = ((state.currentIdx + 1) / state.filtered.length) * 100;
+  
+  document.getElementById('quizArea').innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div class="question-header">
+      <div class="question-title">
+        <span>${getChapterLabel(q.ch)} • Thẻ ${state.currentIdx + 1}/${state.filtered.length}</span>
+        ${hasNote ? `<span class="note-indicator" onclick="openNoteModal(${q.id})" title="Xem ghi chú"></span>` : ''}
+      </div>
+      <span class="shuffle-badge"> Đáp án đã được trộn ngẫu nhiên</span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div class="q-text">${q.q}</div>
+          <div class="flashcard-hint">👆 Nhấp vào thẻ để xem đáp án</div>
+        </div>
+        <div class="flashcard-back">
+          <div style="font-size:0.9rem;color:var(--text-light);margin-bottom:10px">ĐÁP ÁN ĐÚNG</div>
+          <div class="a-text">${letters[q.a]}. ${q.o[q.a]}</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-danger" onclick="markWrong(${q.id}, true)">❌ Chưa thuộc</button>
+      <button class="btn btn-secondary" onclick="prevQ()" ${state.currentIdx === 0 ? 'disabled' : ''}>← Trước</button>
+      <button class="btn btn-info" onclick="openNoteModal(${q.id})">📝 ${hasNote ? 'Xem/Sửa' : 'Ghi chú'}</button>
+      <button class="btn btn-success" onclick="markWrong(${q.id}, false)">✅ Đã thuộc</button>
+      <button class="btn btn-primary" onclick="nextQ()" ${state.currentIdx === state.filtered.length - 1 ? 'disabled' : ''}>Tiếp →</button>
+    </div>
+  `;
+}
+
+function renderTest() {
+  if (state.testFinished) {
+    renderTestResult();
+    return;
+  }
+  const q = state.filtered[state.currentIdx];
+  const letters = ['A','B','C','D'];
+  const selected = state.testAnswers[state.currentIdx];
+  const progress = ((state.currentIdx + 1) / state.filtered.length) * 100;
+  
+  let optionsHtml = q.o.map((opt, i) => {
+    const cls = 'option' + (selected === i ? ' selected' : '');
+    return `<div class="${cls}" onclick="selectTestAnswer(${i})">
+      <div class="option-letter">${letters[i]}</div>
+      <div>${opt}</div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('quizArea').innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div class="question-header">
+      <span>🎓 KIỂM TRA • Câu ${state.currentIdx + 1}/${state.filtered.length}</span>
+      <span>Đã trả lời: ${state.testAnswers.filter(a => a !== undefined).length}/${state.filtered.length}</span>
+    </div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">${optionsHtml}</div>
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevQ()" ${state.currentIdx === 0 ? 'disabled' : ''}>← Trước</button>
+      ${state.currentIdx === state.filtered.length - 1 
+        ? `<button class="btn btn-success" onclick="finishTest()">📊 Nộp bài</button>`
+        : `<button class="btn btn-primary" onclick="nextQ()">Tiếp →</button>`}
+    </div>
+  `;
+}
+
+function renderTestResult() {
+  let correct = 0;
+  state.filtered.forEach((q, i) => {
+    if (state.testAnswers[i] === q.a) correct++;
+  });
+  const total = state.filtered.length;
+  const percent = Math.round(correct / total * 100);
+  const letters = ['A','B','C','D'];
+  
+  let details = state.filtered.map((q, i) => {
+    const userAns = state.testAnswers[i];
+    const isCorrect = userAns === q.a;
+    const hasNote = notes[q.id];
+    return `<div style="padding:15px;background:var(--bg);border-radius:8px;margin-bottom:10px;border-left:4px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'}">
+      <div style="font-weight:600;margin-bottom:8px">${i+1}. ${q.q} ${hasNote ? '📝' : ''}</div>
+      <div style="font-size:0.9rem;color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">
+        Bạn chọn: ${userAns !== undefined ? letters[userAns] + '. ' + q.o[userAns] : 'Chưa trả lời'}
+      </div>
+      ${!isCorrect ? `<div style="font-size:0.9rem;color:var(--success);margin-top:5px">Đáp án đúng: ${letters[q.a]}. ${q.o[q.a]}</div>` : ''}
+      ${hasNote ? `<div style="font-size:0.85rem;color:var(--text-light);margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">📝 Ghi chú: ${notes[q.id]}</div>` : ''}
+    </div>`;
+  }).join('');
+  
+  document.getElementById('quizArea').innerHTML = `
+    <div class="result-screen">
+      <h2>${percent >= 80 ? '🎉 Xuất sắc!' : percent >= 60 ? ' Khá tốt!' : '💪 Cần cố gắng thêm!'}</h2>
+      <div class="result-score">${percent}%</div>
+      <div class="result-details">
+        <div class="result-item"><div class="num" style="color:var(--success)">${correct}</div><div class="lbl">Đúng</div></div>
+        <div class="result-item"><div class="num" style="color:var(--danger)">${total - correct}</div><div class="lbl">Sai</div></div>
+        <div class="result-item"><div class="num">${total}</div><div class="lbl">Tổng số</div></div>
+      </div>
+      <div style="margin:20px 0">
+        <button class="btn btn-primary" onclick="retakeTest()">🔄 Làm lại bài kiểm tra</button>
+      </div>
+      <div style="text-align:left;margin-top:30px">
+        <h3 style="margin-bottom:15px">📋 Chi tiết từng câu:</h3>
+        ${details}
+      </div>
+    </div>
+  `;
+}
+
+function selectAnswer(qId, optIdx) {
+  if (state.answers[qId] !== undefined) return;
+  state.answers[qId] = optIdx;
+  state.answered.add(qId);
+  const q = questions.find(x => x.id === qId);
+  if (optIdx === q.a) {
+    state.correct++;
+    state.wrongSet.delete(qId);
+  } else {
+    state.wrong++;
+    state.wrongSet.add(qId);
+  }
+  saveState();
+  render();
+}
+
+function selectTestAnswer(optIdx) {
+  state.testAnswers[state.currentIdx] = optIdx;
+  render();
+}
+
+function finishTest() {
+  const unanswered = state.testAnswers.filter(a => a === undefined).length;
+  if (unanswered > 0 && !confirm(`Bạn chưa trả lời ${unanswered} câu. Bạn có chắc muốn nộp bài?`)) return;
+  state.testFinished = true;
+  state.filtered.forEach((q, i) => {
+    const userAns = state.testAnswers[i];
+    if (userAns !== undefined) {
+      state.answered.add(q.id);
+      if (userAns === q.a) state.wrongSet.delete(q.id);
+      else state.wrongSet.add(q.id);
+    }
+  });
+  saveState();
+  render();
+}
+
+function retakeTest() {
+  state.testAnswers = [];
+  state.testFinished = false;
+  state.currentIdx = 0;
+  filterQuestions();
+  render();
+}
+
+function prevQ() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    render();
+  }
+}
+
+function nextQ() {
+  if (state.currentIdx < state.filtered.length - 1) {
+    state.currentIdx++;
+    render();
+  }
+}
+
+function markWrong(qId, isWrong) {
+  if (isWrong) state.wrongSet.add(qId);
+  else state.wrongSet.delete(qId);
+  saveState();
+  nextQ();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  // Không xử lý phím tắt khi modal đang mở
+  if (!document.getElementById('noteModal').classList.contains('hidden')) {
+    if (e.key === 'Escape') closeNoteModal();
+    return;
+  }
+  if (e.key === 'ArrowLeft') prevQ();
+  else if (e.key === 'ArrowRight') nextQ();
+  else if (e.key === ' ' && state.mode === 'flashcard') {
+    e.preventDefault();
+    document.getElementById('flashcard')?.classList.toggle('flipped');
+  }
+});
+
+// Init
+loadState();
+const savedTheme = localStorage.getItem('theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+filterQuestions();
+render();
+</script>
+</body>
+</html>
